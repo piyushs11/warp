@@ -1,0 +1,4 @@
+[submodule "external/FANNBench"]
+	path = external/FANNBench
+	url = https://github.com/Jaaswand/FANNBench.git
+	branch = phase1
