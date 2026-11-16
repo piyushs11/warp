@@ -1,0 +1,31 @@
+{
+  "tag": "full",
+  "b_name": "km10000",
+  "checks": {
+    "correct_shapes": true,
+    "pair_ids_unique": true,
+    "pair_ids_exist_in_workload": true,
+    "distances_sorted": true,
+    "d10_matches_tenth_distance": true,
+    "at_least_10_passing_vectors": true,
+    "sizes_within_0.5_percent": true,
+    "all_gt_ids_pass_filter": true,
+    "stored_distances_recompute_correctly": true,
+    "sampled_bruteforce_d10_matches": true,
+    "fannbench_json_matches_gt": true
+  },
+  "all_passed": true,
+  "values": {
+    "n_pairs_per_variant": 180000,
+    "min_n_pass": {
+      "A": 995,
+      "B": 1000
+    },
+    "max_relative_size_error": {
+      "A": 0.005,
+      "B": 0.0
+    },
+    "sampled_pairs_per_variant": 200,
+    "max_sampled_d10_difference": 0.0
+  }
+}

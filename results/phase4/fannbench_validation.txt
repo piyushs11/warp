@@ -1,0 +1,19 @@
+Phase 4 FANNBench ground-truth validation
+
+Sample: 200 query-filter pairs
+- Attribute A: 100/100 exact top-10 set matches
+- Attribute B: 98/100 exact top-10 set matches
+- Attribute B: 2/100 differed only at equal-distance ties
+- Tie-aware agreement: 200/200
+
+Tie cases:
+1. pair_id 77521, base_qid 4306, B, 25%, neutral
+   ours: 277695, distance 215695
+   FANNBench: 198879, distance 215695
+
+2. pair_id 126332, base_qid 7018, B, 5%, hard
+   ours: 274606, distance 216481
+   FANNBench: 195790, distance 216481
+
+Both alternative FANNBench IDs passed the corresponding filters.
+Therefore recall evaluation must be tie-aware using d <= d10.

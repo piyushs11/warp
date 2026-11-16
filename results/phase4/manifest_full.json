@@ -1,0 +1,13 @@
+{
+  "tag": "full",
+  "seed": 2026,
+  "b_name": "km10000",
+  "n_base_queries": 10000,
+  "pairs_per_query_per_variant": 18,
+  "topk": 10,
+  "distance": "squared_l2",
+  "query_ids_md5": "552aae514028e696b169103de3e92106",
+  "workload_A_md5": "81828cf736d32cf49bb828017de46f30",
+  "workload_B_md5": "a6674718dff47d9d31ad54212cca495c",
+  "seconds": 288.3
+}
