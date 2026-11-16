@@ -1,0 +1,21 @@
+{
+  "created": "2026-11-16 02:44:00",
+  "variant_B_name": "pca0",
+  "params": {
+    "range": 100000,
+    "method": "pca",
+    "clusters": 1000,
+    "noise": 0,
+    "seed": 2026
+  },
+  "n_base": 1000000,
+  "n_query": 10000,
+  "pc1_explained_variance": 0.324,
+  "inputs_md5": {
+    "base": "469e2c5345fa5c655db16305970e0b42",
+    "gt": "eea2871c56a0d075306ab058f58759e3",
+    "attr_A_json": "96c54aae6d4f365ad040ac18f7b2f9e2"
+  },
+  "fannbench_B_file": "data/raw/sift/label/sel_1_100000_pca0/attr_sel_1_100000_pca0.json",
+  "seconds": 4.8
+}
