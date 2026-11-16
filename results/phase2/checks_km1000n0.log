@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "scripts/check_attributes.py", line 494, in <module>
+    main()
+  File "scripts/check_attributes.py", line 76, in main
+    b = np.load(
+  File "/home/cc/miniconda3/envs/venv/lib/python3.8/site-packages/numpy/lib/npyio.py", line 405, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: 'data/attributes/attr_B_km1000n0.npy'

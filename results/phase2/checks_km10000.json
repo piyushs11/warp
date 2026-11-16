@@ -1,0 +1,73 @@
+{
+  "variant_B": "km10000",
+  "checks": {
+    "length_and_range": true,
+    "json_matches_npy": true,
+    "histograms_flat": true,
+    "A_uncorrelated": true,
+    "B_follows_pc1": true,
+    "A_local_share_near_window": true,
+    "B_local_share_well_above_A": true
+  },
+  "all_passed": true,
+  "values": {
+    "n_base": 1000000,
+    "n_query": 10000,
+    "hist_A_min_max": [
+      9674,
+      10252
+    ],
+    "hist_B_min_max": [
+      10000,
+      10000
+    ],
+    "spearman_A_pc1": 0.0,
+    "spearman_B_pc1": 0.9512,
+    "local_share_A": {
+      "mean": 0.0493,
+      "p10_p50_p90": [
+        0.0,
+        0.031,
+        0.094
+      ],
+      "queries_with_share_over_50pct": 0.0
+    },
+    "local_share_B": {
+      "mean": 0.4199,
+      "p10_p50_p90": [
+        0.094,
+        0.375,
+        0.875
+      ],
+      "queries_with_share_over_50pct": 0.3371
+    },
+    "window_fraction_of_domain": 0.05,
+    "local_share_by_selectivity": {
+      "0.1%": {
+        "A": 0.001,
+        "B": 0.2217
+      },
+      "1%": {
+        "A": 0.0101,
+        "B": 0.2996
+      },
+      "5%": {
+        "A": 0.0493,
+        "B": 0.4199
+      },
+      "10%": {
+        "A": 0.0972,
+        "B": 0.5341
+      },
+      "25%": {
+        "A": 0.2335,
+        "B": 0.7651
+      },
+      "50%": {
+        "A": 0.4373,
+        "B": 0.9493
+      }
+    },
+    "query_B_within_window_of_edges": 0.0741
+  }
+}

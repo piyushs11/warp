@@ -1,0 +1,13 @@
+  sel method         best QPS @ recall>=0.9  at ef  max recall
+ 0.1% HNSW                             96.7   2048       0.928
+ 0.1% ACORN               never reaches 0.9      -       0.000
+ 0.1% iRangeGraph                   16463.5     16       1.000
+   1% HNSW                            774.6    256       1.000
+   1% ACORN               never reaches 0.9      -       0.001
+   1% iRangeGraph                   11476.3     16       1.000
+  10% HNSW                           2345.0     64       1.000
+  10% ACORN                           536.7    512       0.958
+  10% iRangeGraph                    5563.0     32       1.000
+  50% HNSW                           3695.4     32       1.000
+  50% ACORN                          1989.6     64       1.000
+  50% iRangeGraph                    5166.8     32       1.000
