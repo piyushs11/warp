@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "N": 1000000,
+  "nq_total": 10000,
+  "nq_written": 10000,
+  "dev_only": false,
+  "b_name": "km10000",
+  "tol": 0.005,
+  "hard_gap": 25000,
+  "neighbors": "ranks 2..33 of sift_groundtruth.ivecs",
+  "md5": {
+    "A": "2000b391cc5616078fba7667d0d8d3df",
+    "B": "e293da0011ba6ba1d1bf2d83bcb232fa"
+  }
+}
