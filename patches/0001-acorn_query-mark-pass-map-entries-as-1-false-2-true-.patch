@@ -1,0 +1,26 @@
+From e13b1072fdc6e17df56f5560ddd89bd3f40a26a4 Mon Sep 17 00:00:00 2001
+From: Piyush Sonawane <spiyush1121@gmail.com>
+Date: Mon, 16 Nov 2026 04:06:49 +0000
+Subject: [PATCH] acorn_query: mark pass-map entries as 1=false, 2=true for the
+ lazy filter check
+
+---
+ ACORN/demos/acorn_query.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ACORN/demos/acorn_query.cpp b/ACORN/demos/acorn_query.cpp
+index 683a9d8c..d80d2a71 100644
+--- a/ACORN/demos/acorn_query.cpp
++++ b/ACORN/demos/acorn_query.cpp
+@@ -292,7 +292,7 @@ int main(int argc, char *argv[]) {
+         for (int query_i = 0; query_i < nq; query_i++) {
+             for (int xb = 0; xb < N; xb++) {
+                 bool in_range = (metadata[xb] >= aq[query_i*2] && metadata[xb] <= aq[query_i*2+1]);
+-                filter_ids_map[xb] = in_range;
++                filter_ids_map[xb] = in_range ? 2 : 1;
+                 if(in_range) sel++;
+             }
+             t1_x = elapsed();
+-- 
+2.43.0
+

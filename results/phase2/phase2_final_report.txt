@@ -1,0 +1,91 @@
+===========================================================================
+PHASE 2 FINAL REPORT
+===========================================================================
+
+1. FINAL B NAME / PARAMETERS
+----------------------------
+Variant name       : km10000
+Method             : kmeans
+KMeans clusters    : 1000
+Noise              : 0
+Seed               : 2026
+Attribute range    : 100000
+PC1 explained var  : 0.324
+
+Interpretation: km10000 = KMeans with 1000 clusters + noise 0.
+The name is only a concatenated filename; the manifest values above are authoritative.
+
+
+2. SANITY CHECK ON 100 QUERIES
+-------------------------------
+Query sample seed   : 2026
+Queries checked     : 100
+Neighbors/query     : 32
+Neighbors used      : true neighbors 2-33
+Window              : +/-2500
+Domain              : 0-99999
+Window fraction     : about 5%
+
+A mean local share : 0.0413 (4.12%)
+B mean local share : 0.4259 (42.59%)
+
+A p10/p50/p90      : [0.     0.0312 0.0938]
+B p10/p50/p90      : [0.0625 0.4062 0.8438]
+
+HISTOGRAMS (100 equal bins)
+---------------------------
+A bin count min/max: 9674 10252
+B bin count min/max: 10000 10000
+A max/min ratio     : 1.0597
+B max/min ratio     : 1.0
+Expected/bin        : 10000
+
+FULL 10,000-QUERY CHECK
+A local share      : 0.0493
+B local share      : 0.4199
+A histogram        : [9674, 10252]
+B histogram        : [10000, 10000]
+All checks passed  : True
+
+
+3. ALL B VARIANTS TESTED
+-------------------------
+variant       method    clusters  noise   100q-5%   0.1%    1%      5%      pass
+km10000       kmeans    1000      0       0.426     0.2217  0.2996  0.4199  True
+km1000500     kmeans    1000      500     0.421     0.03    0.2357  0.4192  True
+pca0          pca       1000      0       0.310     0.0112  0.0873  0.3138  True
+pca500        pca       1000      500     0.312     0.0101  0.0836  0.3126  True
+
+SELECTION BASIS
+---------------
+Selected main B: km10000
+The B variant was selected using the Phase 2 attribute-locality diagnostic.
+The diagnostic compares how strongly true local neighbors concentrate inside the attribute window, especially at low selectivity.
+No ANN planner latency, oracle winner, planner regret, or H1/H2/H3 performance result is used by this selection code.
+Therefore B selection is a workload-construction diagnostic, not tuning the treatment using planner results.
+
+
+4. QUERY ATTRIBUTE CONSTRUCTION
+--------------------------------
+query_attr_A == A[exact 1-NN] : True
+query_attr_B == B[exact 1-NN] : True
+
+Ground-truth source: sift_groundtruth.ivecs column 0
+Meaning: each query receives the attribute of its exact nearest SIFT1M base vector.
+
+
+5. GENERATION SCRIPT / GIT STATUS
+----------------------------------
+Generation script: scripts/make_attributes.py
+Tracked by git    : True
+Latest local commit containing script: 98f60c2a3160923b07252808754f890e31ee7a3f
+Local HEAD         : 98f60c2a3160923b07252808754f890e31ee7a3f
+Known origin/main  : ca294f6fda206ecb283f85281f16441d7b78fe4b
+Commits ahead of origin/main: 1
+Commits behind origin/main   : 0
+Push status        : NOT YET PUSHED according to local origin/main tracking
+
+Reproduction command for final B:
+python scripts/make_attributes.py --method kmeans --clusters 1000 --noise 0 --verify-nn 0
+
+===========================================================================
