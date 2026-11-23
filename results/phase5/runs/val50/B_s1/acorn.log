@@ -1,0 +1,146 @@
+$ taskset -c 2 /home/cc/warp/external/FANNBench/ACORN/build/demos/acorn_query sift1M 1000000 25 40 64 10 1 data/raw/sift/sift_base.fvecs data/backends/sets/val50/B_s1//queries.fvecs data/backends/inputs/attr_B.json data/backends/sets/val50/B_s1//qrange.json data/backends/sets/val50/B_s1//gt.json data/backends/index/acorn_M40_g25_Mb64.index 64,128,256 128
+
+====================
+START: running TEST_ACORN for hnsw, sift data --
+
+dataset: sift1M
+N: 1000000
+gamma: 25
+M: 40
+M_beta: 64
+topk: 10
+threads: 1
+dataset file: data/raw/sift/sift_base.fvecs
+query file: data/backends/sets/val50/B_s1//queries.fvecs
+attr file: data/backends/inputs/attr_B.json
+qrange file: data/backends/sets/val50/B_s1//qrange.json
+gt file: data/backends/sets/val50/B_s1//gt.json
+index file: data/backends/index/acorn_M40_g25_Mb64.index
+ef_search: 64 128 256 
+dim: 128
+metadata or vector loaded from json, size: 1000000
+loaded base attributes from:data/backends/inputs/attr_B.json
+[ 0.142s ] Loaded metadata, 1000000 attr's found
+[ 0.142s ] Loading query vectors and attributes
+query vecs data loaded, with dim: 128, nb=50
+[ 0.142s ] Loaded query vectors from data/backends/sets/val50/B_s1//queries.fvecs
+metadata or vector loaded from json, size: 100
+loaded query attributes from: data/backends/sets/val50/B_s1//qrange.json
+[ 0.142s ] Loaded 50 sift1M queries
+metadata or vector loaded from json, size: 500
+loaded gt from: data/backends/sets/val50/B_s1//gt.json
+[ 0.142s ] Loaded ground truth, gt_size: 10
+[ 0.142s ] Index Params -- d: 128, M: 40, N: 1000000, gamma: 25
+--ACORN index created
+acorn size: 598384000, memory: 1070.389MB
+====================================
+============ ACORN INDEX =============
+====================================
+METADATA VEC for number nodes per level
+level 0 : 999934 nodes
+level 1 : 24950 nodes
+level 2 : 623 nodes
+level 3 : 16 nodes
+level 4 : 1 nodes
+level 5 : 0 nodes
+Total edge:1025524
+Average degree per layer:170920.667
+node size:1000000
+Average degree:149.596
+==============================================
+====================Search Results====================
+==============================================
+==============================================
+====================Search====================
+==============================================
+==================== ACORN INDEX ====================
+[ 1.564s ] Searching the 10 nearest neighbors of 50 vectors in the index, efsearch 64
+per-query output: results/phase5/runs/val50/B_s1/acorn.efs64.csv
+selectivity: 0.010
+[ 1.684s ] Query results (vector ids, then distances):
+query 0 nn's (14043): 487346 (14543) 617990 (14513) 397108 (14536) 400955 (14523) 665096 (14509) 71913 (14274) 839290 (14519) 569353 (14517) 366126 (14513) 70965 (14273) 
+     dis: 	34231.000 40354.000 52728.000 57752.000 58049.000 59643.000 61409.000 63096.000 63357.000 63806.000 
+query 1 nn's (15042): 263912 (91256) 997333 (91256) 816663 (90989) 836487 (91260) 13270 (90998) 242534 (91272) 780975 (91259) 383628 (90989) 383361 (90991) 723603 (91265) 
+     dis: 	297954.000 306907.000 309757.000 312746.000 314301.000 315524.000 317667.000 319391.000 320085.000 321025.000 
+query 2 nn's (90282): 515370 (99585) 822103 (98790) 293446 (99581) 434170 (99581) 385020 (99583) 187135 (98803) 294529 (98789) 808149 (99130) 186668 (98788) 186384 (98788) 
+     dis: 	347644.000 355057.000 357045.000 358276.000 358362.000 358547.000 360486.000 360944.000 361281.000 361783.000 
+query 3 nn's (91281): 398692 (15750) 725813 (15712) 481155 (15655) 842092 (15682) 370677 (15727) 335410 (15757) 543718 (15700) 282111 (15724) 914109 (15711) 960847 (15711) 
+     dis: 	202031.000 203385.000 204453.000 205189.000 207352.000 209876.000 210600.000 211400.000 212043.000 213003.000 
+query 4 nn's (98766): 207888 (87466) 339463 (87444) 826997 (87478) 218848 (87489) 129191 (87425) 151364 (87406) 281763 (87431) 109170 (87528) 53461 (87433) 281459 (87398) 
+     dis: 	15351.000 17301.000 18048.000 18109.000 18126.000 18156.000 18173.000 18233.000 18726.000 18925.000 
+[ 1.684s ] *** Query time: 0.017
+qps: 2997.130
+ *** acorn recall 
+efs:64
+acorn get 316 postive res from 500 results, recall@10:0.632
+recall dist(10% per bucket): 0.040 0.060 0.080 0.100 0.080 0.060 0.020 0.100 0.100 0.040 0.320 
+finished hybrid index examples
+============= ACORN QUERY PROFILING STATS =============
+[1.685s] Timing results for search of k=10 nearest neighbors of nq=50 vectors in the index
+n1: 50
+n2: 50
+n3 (number distance comps at level 0): 26316
+ndis: 0
+nreorder: 0
+average distance computations per query: 526.320
+==================== ACORN INDEX ====================
+[ 1.685s ] Searching the 10 nearest neighbors of 50 vectors in the index, efsearch 128
+per-query output: results/phase5/runs/val50/B_s1/acorn.efs128.csv
+selectivity: 0.010
+[ 1.813s ] Query results (vector ids, then distances):
+query 0 nn's (14043): 487346 (14543) 617990 (14513) 397108 (14536) 400955 (14523) 665096 (14509) 71913 (14274) 839290 (14519) 569353 (14517) 366126 (14513) 70965 (14273) 
+     dis: 	34231.000 40354.000 52728.000 57752.000 58049.000 59643.000 61409.000 63096.000 63357.000 63806.000 
+query 1 nn's (15042): 263912 (91256) 997333 (91256) 816663 (90989) 836487 (91260) 47962 (91257) 13270 (90998) 242534 (91272) 125009 (91280) 789694 (91256) 612663 (91277) 
+     dis: 	297954.000 306907.000 309757.000 312746.000 312990.000 314301.000 315524.000 315614.000 316752.000 317374.000 
+query 2 nn's (90282): 515370 (99585) 822103 (98790) 84450 (99581) 293446 (99581) 434170 (99581) 385020 (99583) 187135 (98803) 294529 (98789) 808149 (99130) 186668 (98788) 
+     dis: 	347644.000 355057.000 356432.000 357045.000 358276.000 358362.000 358547.000 360486.000 360944.000 361281.000 
+query 3 nn's (91281): 752087 (15844) 360603 (15848) 794347 (15846) 787297 (15846) 368879 (15845) 398692 (15750) 725813 (15712) 999289 (15832) 481155 (15655) 842092 (15682) 
+     dis: 	188467.000 190039.000 192783.000 194602.000 198428.000 202031.000 203385.000 203570.000 204453.000 205189.000 
+query 4 nn's (98766): 207888 (87466) 339463 (87444) 826997 (87478) 218848 (87489) 129191 (87425) 151364 (87406) 281763 (87431) 109170 (87528) 53461 (87433) 281459 (87398) 
+     dis: 	15351.000 17301.000 18048.000 18109.000 18126.000 18156.000 18173.000 18233.000 18726.000 18925.000 
+[ 1.813s ] *** Query time: 0.025
+qps: 1971.600
+ *** acorn recall 
+efs:128
+acorn get 356 postive res from 500 results, recall@10:0.712
+recall dist(10% per bucket): 0.040 0.040 0.020 0.000 0.160 0.100 0.020 0.040 0.100 0.100 0.380 
+finished hybrid index examples
+============= ACORN QUERY PROFILING STATS =============
+[1.813s] Timing results for search of k=10 nearest neighbors of nq=50 vectors in the index
+n1: 100
+n2: 100
+n3 (number distance comps at level 0): 70130
+ndis: 0
+nreorder: 0
+average distance computations per query: 701.300
+==================== ACORN INDEX ====================
+[ 1.813s ] Searching the 10 nearest neighbors of 50 vectors in the index, efsearch 256
+per-query output: results/phase5/runs/val50/B_s1/acorn.efs256.csv
+selectivity: 0.010
+[ 1.959s ] Query results (vector ids, then distances):
+query 0 nn's (14043): 487346 (14543) 617990 (14513) 397108 (14536) 400955 (14523) 665096 (14509) 71913 (14274) 839290 (14519) 569353 (14517) 366126 (14513) 70965 (14273) 
+     dis: 	34231.000 40354.000 52728.000 57752.000 58049.000 59643.000 61409.000 63096.000 63357.000 63806.000 
+query 1 nn's (15042): 263912 (91256) 997333 (91256) 816663 (90989) 836487 (91260) 47962 (91257) 13270 (90998) 242534 (91272) 125009 (91280) 31193 (90988) 789694 (91256) 
+     dis: 	297954.000 306907.000 309757.000 312746.000 312990.000 314301.000 315524.000 315614.000 316326.000 316752.000 
+query 2 nn's (90282): 515370 (99585) 771884 (99130) 822103 (98790) 84450 (99581) 293446 (99581) 486370 (99129) 434170 (99581) 385020 (99583) 187135 (98803) 294529 (98789) 
+     dis: 	347644.000 349560.000 355057.000 356432.000 357045.000 357206.000 358276.000 358362.000 358547.000 360486.000 
+query 3 nn's (91281): 521478 (15536) 813261 (15537) 726430 (15528) 460297 (15616) 202004 (15510) 266282 (15511) 404451 (15535) 335140 (15615) 65336 (15533) 173849 (15536) 
+     dis: 	142193.000 166037.000 176775.000 177054.000 180242.000 180242.000 181912.000 183598.000 184242.000 185166.000 
+query 4 nn's (98766): 207888 (87466) 339463 (87444) 826997 (87478) 218848 (87489) 129191 (87425) 151364 (87406) 281763 (87431) 109170 (87528) 53461 (87433) 281459 (87398) 
+     dis: 	15351.000 17301.000 18048.000 18109.000 18126.000 18156.000 18173.000 18233.000 18726.000 18925.000 
+[ 1.959s ] *** Query time: 0.043
+qps: 1159.718
+ *** acorn recall 
+efs:256
+acorn get 403 postive res from 500 results, recall@10:0.806
+recall dist(10% per bucket): 0.000 0.000 0.020 0.000 0.040 0.120 0.120 0.040 0.100 0.140 0.420 
+finished hybrid index examples
+============= ACORN QUERY PROFILING STATS =============
+[1.959s] Timing results for search of k=10 nearest neighbors of nq=50 vectors in the index
+n1: 150
+n2: 150
+n3 (number distance comps at level 0): 140700
+ndis: 0
+nreorder: 0
+average distance computations per query: 938.000
+[ 1.959s ] -----DONE-----

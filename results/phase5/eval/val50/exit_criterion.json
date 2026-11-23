@@ -1,0 +1,13 @@
+{
+  "set": "val50",
+  "checks": {
+    "all_three_backends_ran": true,
+    "every_run_has_one_line_per_query": true,
+    "all_returned_ids_pass_filter": true,
+    "recall_matches_program_output": true
+  },
+  "all_passed": true,
+  "problems": [],
+  "runs": 36,
+  "queries_evaluated": 1800
+}

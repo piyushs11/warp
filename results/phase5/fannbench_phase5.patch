@@ -1,0 +1,200 @@
+diff --git a/ACORN/demos/acorn_query.cpp b/ACORN/demos/acorn_query.cpp
+index 683a9d8c..b4dd36b1 100644
+--- a/ACORN/demos/acorn_query.cpp
++++ b/ACORN/demos/acorn_query.cpp
+@@ -1,3 +1,5 @@
++#include <fstream>
++#include <cstdlib>  // added by Phase 5 patch
+ #include <cmath>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -289,16 +291,36 @@ int main(int argc, char *argv[]) {
+         uint64_t sel = 0;
+         double t1_x, t2_x;
+         double total_t = 0;
++        // PERQUERY_OUT patch (Phase 5): one CSV line per query
++        std::ofstream pq_out;
++        if (const char* pq_env = std::getenv("PERQUERY_OUT")) {
++            std::string pq_path = std::string(pq_env) + ".efs" + std::to_string(_efs) + ".csv";
++            pq_out.open(pq_path);
++            pq_out << "query_index,latency_us,filter_setup_us,n_pass,ndis";
++            for (int j = 0; j < k; j++) pq_out << ",id" << j + 1;
++            pq_out << "\n";
++            std::cout << "per-query output: " << pq_path << std::endl;
++        }
+         for (int query_i = 0; query_i < nq; query_i++) {
++            double pq_s0 = elapsed();
++            uint64_t pq_npass = 0;
++            size_t pq_ndis0 = faiss::acorn_stats.n3;   // ACORN counts its distance computations in n3
+             for (int xb = 0; xb < N; xb++) {
+                 bool in_range = (metadata[xb] >= aq[query_i*2] && metadata[xb] <= aq[query_i*2+1]);
+                 filter_ids_map[xb] = in_range;
+                 if(in_range) sel++;
++                if(in_range) pq_npass++;
+             }
+             t1_x = elapsed();
+             hybrid_index.search(1, xq+query_i * d, k, dis2.data()+query_i*k, nns2.data()+query_i*k, filter_ids_map.data()); // TODO change first argument back to nq
+             t2_x = elapsed();
+             total_t += t2_x - t1_x;
++            if (pq_out.is_open()) {
++                pq_out << query_i << "," << (long long)((t2_x - t1_x) * 1e6) << "," << (long long)((t1_x - pq_s0) * 1e6)
++                       << "," << pq_npass << "," << (faiss::acorn_stats.n3 - pq_ndis0);
++                for (int j = 0; j < k; j++) pq_out << "," << nns2[query_i * k + j];
++                pq_out << "\n";
++            }
+         }
+         
+         double selectivity = sel * 1.0 / (nq * N);
+diff --git a/ACORN/faiss/impl/ACORN.cpp b/ACORN/faiss/impl/ACORN.cpp
+index c1eb224b..2c76c01d 100644
+--- a/ACORN/faiss/impl/ACORN.cpp
++++ b/ACORN/faiss/impl/ACORN.cpp
+@@ -1252,7 +1252,7 @@ int hybrid_search_from_candidates(
+         idx_t v1 = candidates.ids[i];
+         float d = candidates.dis[i];
+         FAISS_ASSERT(v1 >= 0);
+-        if (!sel || sel->is_member(v1)) {
++        if ((!sel || sel->is_member(v1)) && filter_map[v1]) {   // Phase 5 patch: start node must pass the filter
+             if (nres < k) {
+                 faiss::maxheap_push(++nres, D, I, d, v1);
+             } else if (d < D[0]) {
+@@ -1577,12 +1577,8 @@ ACORNStats ACORN::hybrid_search(
+ 
+             MinimaxHeap candidates(ef);
+ 
+-            // candidates.push(nearest, d_nearest);
+-            for (int i = 0; i < 3; i++) {
+-                storage_idx_t nearest_i = i;
+-                float d_nearest_i = qdis(nearest_i);
+-                candidates.push(nearest_i, d_nearest_i);
+-            }
++            // PERQUERY_OUT patch (Phase 5): start from the upper-layer result, as upstream ACORN does
++            candidates.push(nearest, d_nearest);
+             debug_search("-starting BFS at level 0 with ef: %d, nearest: %d, d: %f, metadata: %d\n", ef, nearest, d_nearest, metadata[nearest]);
+             hybrid_search_from_candidates(
+                     *this, qdis, filter_map, k, I, D, candidates, vt, stats, 0, 0, params);
+diff --git a/faiss/demos/hnsw_query.cpp b/faiss/demos/hnsw_query.cpp
+index f4e5f97f..65c9eb5d 100644
+--- a/faiss/demos/hnsw_query.cpp
++++ b/faiss/demos/hnsw_query.cpp
+@@ -1,3 +1,5 @@
++#include <fstream>
++#include <cstdlib>  // added by Phase 5 patch
+ #include <cmath>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -356,11 +358,25 @@ int main(int argc, char *argv[]) {
+     uint64_t sel = 0;
+     std::vector<uint8_t> sel_ids;
+     sel_ids.resize(N);
++    // PERQUERY_OUT patch (Phase 5): one CSV line per query
++    std::ofstream pq_out;
++    if (const char* pq_env = std::getenv("PERQUERY_OUT")) {
++        std::string pq_path = std::string(pq_env) + ".efs" + std::to_string(ef_search) + ".csv";
++        pq_out.open(pq_path);
++        pq_out << "query_index,latency_us,filter_setup_us,n_pass,ndis";
++        for (int j = 0; j < k; j++) pq_out << ",id" << j + 1;
++        pq_out << "\n";
++        std::cout << "per-query output: " << pq_path << std::endl;
++    }
+     for (int i = 0; i < nq; i++) {
++        double pq_s0 = elapsed();
++        uint64_t pq_npass = 0;
++        size_t pq_ndis0 = faiss::hnsw_stats.ndis;
+         for (int xb = 0; xb < N; xb++) {
+             uint8_t in_range = (metadata[xb] >= aq[i].first && metadata[xb] <= aq[i].second);
+             // filter_ids_map[nq_i][xb] = in_range;
+             if(in_range) sel++;
++            if(in_range) pq_npass++;
+             sel_ids[xb] = in_range;
+         }
+         // sel += sel_ids.size();
+@@ -376,6 +392,12 @@ int main(int argc, char *argv[]) {
+         index->search(1, xq_i, k, dis2[i].data(), nns2[i].data(), &params);
+         t2_x = elapsed();
+         q_time += t2_x - t1_x;
++        if (pq_out.is_open()) {
++            pq_out << i << "," << (long long)((t2_x - t1_x) * 1e6) << "," << (long long)((t1_x - pq_s0) * 1e6)
++                   << "," << pq_npass << "," << (faiss::hnsw_stats.ndis - pq_ndis0);
++            for (int j = 0; j < k; j++) pq_out << "," << nns2[i][j];
++            pq_out << "\n";
++        }
+         // std::cout << "i: " << i << " sel init time: " << t4_x - t3_x << " search time:" << t2_x - t1_x << std::endl;
+     }
+     double selectivity = sel * 1.0 / (nq * N);
+diff --git a/iRangeGraph/include/iRG_search.h b/iRangeGraph/include/iRG_search.h
+index fb62533d..7a008b9c 100644
+--- a/iRangeGraph/include/iRG_search.h
++++ b/iRangeGraph/include/iRG_search.h
+@@ -1,4 +1,7 @@
+ #pragma once
++#include <fstream>
++#include <cstdlib>
++#include <algorithm>  // added by Phase 5 patch
+ 
+ #include <vector>
+ #include "utils.h"
+@@ -36,6 +39,7 @@ namespace iRangeGraph
+         size_t metric_hops{0};
+ 
+         int prefetch_lines{0};
++        std::vector<int> pq_od2id;   // PERQUERY_OUT patch: sorted position -> original id
+ 
+         void write(std::string file){
+             std::ofstream out(file, std::ios::out | std::ios::binary);
+@@ -305,12 +309,23 @@ namespace iRangeGraph
+ 
+                     metric_hops = 0;
+                     metric_distance_computations = 0;
++                    // PERQUERY_OUT patch (Phase 5): one CSV line per query
++                    std::ofstream pq_out;
++                    if (const char* pq_env = std::getenv("PERQUERY_OUT")) {
++                        std::string pq_path = std::string(pq_env) + ".efs" + std::to_string(ef) + ".csv";
++                        pq_out.open(pq_path);
++                        pq_out << "query_index,latency_us,filter_setup_us,n_pass,ndis";
++                        for (int j = 0; j < storage->query_K; j++) pq_out << ",id" << j + 1;
++                        pq_out << "\n";
++                        std::cout << "per-query output: " << pq_path << std::endl;
++                    }
+ 
+                     for (int i = 0; i < storage->query_nb; i++)//each query is equipped with different ranges at different layers files
+                     {
+                         auto rp = range.second[i];
+                         int ql = rp.first, qr = rp.second;
+ 
++                        int pq_c0 = cmp;
+                         timeval t1, t2;
+                         gettimeofday(&t1, NULL);
+                         std::vector<TreeNode *> filterednodes = tree->range_filter(tree->root, ql, qr);
+@@ -318,6 +333,19 @@ namespace iRangeGraph
+                         gettimeofday(&t2, NULL);
+                         auto duration = GetTime(t1, t2);
+                         searchtime += duration;
++                        if (pq_out.is_open()) {
++                            std::vector<int> pq_ids;
++                            auto pq_copy = res;
++                            while (pq_copy.size()) { pq_ids.push_back(pq_copy.top().second); pq_copy.pop(); }
++                            std::reverse(pq_ids.begin(), pq_ids.end());   // nearest first
++                            pq_out << i << "," << (long long)(duration * 1e6) << ",0,-1," << (cmp - pq_c0);
++                            for (int j = 0; j < storage->query_K; j++) {
++                                int x = j < (int)pq_ids.size() ? pq_ids[j] : -1;
++                                if (x >= 0 && !pq_od2id.empty()) x = pq_od2id[x];
++                                pq_out << "," << x;
++                            }
++                            pq_out << "\n";
++                        }
+                         std::map<int, int> record;
+                         while (res.size())
+                         {
+diff --git a/iRangeGraph/tests/search.cpp b/iRangeGraph/tests/search.cpp
+index d3d8b91c..36257c70 100644
+--- a/iRangeGraph/tests/search.cpp
++++ b/iRangeGraph/tests/search.cpp
+@@ -222,5 +222,6 @@ int main(int argc, char **argv)
+     // ReorderData(index, id2od, N);
+     // searchefs can be adjusted
+     // std::vector<int> SearchEF = {1700, 1400, 1100, 1000, 900, 800, 700, 600, 500, 400, 300, 250, 200, 180, 160, 140, 120, 100, 90, 80, 70, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 10};
++    index.pq_od2id = od2id;   // PERQUERY_OUT patch: report original ids
+     index.search(SearchEF, paths["result_saveprefix"], M);
+ }
+\ No newline at end of file

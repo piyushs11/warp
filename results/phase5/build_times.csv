@@ -1,0 +1,5 @@
+index,seconds,peak_rss_kb,threads,params,finished
+hnsw,187,1392416,48,"M=40 efc=1000 gamma=25 Mb=64",2026-11-23 16:13:24
+acorn,488,2034468,48,"M=40 efc=1000 gamma=25 Mb=64",2026-11-23 16:21:32
+irange_A,3350,6027760,48,"M=40 efc=1000 gamma=25 Mb=64",2026-11-23 17:17:22
+irange_B,2005,6135860,48,"M=40 efc=1000 gamma=25 Mb=64",2026-11-23 17:50:47

@@ -1,0 +1,60 @@
+$ taskset -c 2 /home/cc/warp/external/FANNBench/faiss/build/demos/hnsw_query sift1M 1000000 10 1 data/raw/sift/sift_base.fvecs data/backends/sets/val50/B_s1//queries.fvecs data/backends/inputs/attr_B.json data/backends/sets/val50/B_s1//qrange.json data/backends/sets/val50/B_s1//gt.json data/backends/index/hnsw_M40_efc1000.index 256 128
+
+====================
+START: running TEST_HNSW, sift data --
+
+dataset: sift1M
+N: 1000000
+topk: 10
+threads: 1
+dataset file: data/raw/sift/sift_base.fvecs
+query file: data/backends/sets/val50/B_s1//queries.fvecs
+attr file: data/backends/inputs/attr_B.json
+qrange file: data/backends/sets/val50/B_s1//qrange.json
+gt file: data/backends/sets/val50/B_s1//gt.json
+index file: data/backends/index/hnsw_M40_efc1000.index
+ef_search: 256
+dim: 128
+loaded base attributes from:data/backends/inputs/attr_B.json
+[ 0.093s ] Loaded metadata, 1000000 attr's found
+[ 0.093s ] Loading query vectors and attributes
+query vecs data loaded, with dim: 128, nb=50
+[ 0.093s ] Loaded query vectors from data/backends/sets/val50/B_s1//queries.fvecs
+[ 0.093s ] Loaded 50 sift1M queries
+[ 0.093s ] Loaded ground truth, gt_size: 10
+[ 0.093s ] Index Params -- d: 128, N: 1000000
+Total edge:200
+Average degree:0.000
+ load index size: 1000000
+--Index created
+==============================================
+====================Search Results====================
+==============================================
+==============================================
+====================Search====================
+==============================================
+==================== HNSW INDEX ====================
+[ 0.854s ] Searching the 10 nearest neighbors of 50 vectors in the index
+per-query output: results/phase5/runs/val50/B_s1/hnsw.efs256.csv
+selectivity: 0.010
+[ 0.942s ] Query results (vector ids, then distances):
+query 0 nn's (14043, 15042): 487346 (14543) 617990 (14513) 397108 (14536) 400955 (14523) 665096 (14509) 71913 (14274) 839290 (14519) 569353 (14517) 366126 (14513) 70965 (14273) 
+     dis: 	34231.000 40354.000 52728.000 57752.000 58049.000 59643.000 61409.000 63096.000 63357.000 63806.000 
+query 1 nn's (90282, 91281): -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) 
+     dis: 	340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 
+query 2 nn's (98766, 99765): -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) 
+     dis: 	340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 
+query 3 nn's (15340, 16339): -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) -1 (0) 
+     dis: 	340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 340282346638528859811704183484516925440.000 
+query 4 nn's (86966, 87965): 207888 (87466) 339463 (87444) 826997 (87478) 218848 (87489) 129191 (87425) 151364 (87406) 281763 (87431) 109170 (87528) 53461 (87433) 281459 (87398) 
+     dis: 	15351.000 17301.000 18048.000 18109.000 18126.000 18156.000 18173.000 18233.000 18726.000 18925.000 
+[ 0.942s ] *** Query time: 0.067
+qps: 750.374
+ *** HNSW recall 
+HNSW get 182 postive res from 500 results, recall@10:0.364
+recall dist(10% per bucket): 0.600 0.000 0.020 0.020 0.000 0.000 0.000 0.020 0.000 0.000 0.340 
+numbner of vectors searched: 50, average: 1.000
+number of queries for which the candidate list is exhasted: 50, average: 1.000
+number of distances computed: 594038, average: 11880.760
+finished ivfpq index examples
+[ 0.942s ] -----DONE-----

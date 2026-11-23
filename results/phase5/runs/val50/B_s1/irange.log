@@ -1,0 +1,28 @@
+$ taskset -c 2 /home/cc/warp/external/FANNBench/iRangeGraph/build/tests/search --data_path data/backends/inputs/base.bin --query_path data/backends/sets/val50/B_s1//queries.bin --attr_file data/backends/inputs/attr_B.bin --range_saveprefix data/backends/sets/val50/B_s1//qrange.bin --groundtruth_saveprefix data/backends/sets/val50/B_s1//gt.bin --index_file data/backends/index/irange_B_M40_efc1000.index --result_saveprefix results/phase5/runs/val50/B_s1/irange_summary_ --M 40 --id2od_file data/backends/index/irange_B_M40_efc1000.id2od --N 1000000 --Nq 50 --K 10 --ef_search 64,128,256
+
+data file:data/backends/inputs/base.bin
+query file:data/backends/sets/val50/B_s1//queries.bin
+range file:data/backends/sets/val50/B_s1//qrange.bin
+groundtruth file:data/backends/sets/val50/B_s1//gt.bin
+index file:data/backends/index/irange_B_M40_efc1000.index
+result file:results/phase5/runs/val50/B_s1/irange_summary_
+id2od file:data/backends/index/irange_B_M40_efc1000.id2od
+attr file:data/backends/inputs/attr_B.bin
+M:40
+N:1000000
+Nq:50
+K:10
+ef_search:64 128 256 
+query range size:50
+groundtruth redirect success
+using SIMD instructions
+Total edge:384855323
+Average degree:384.855
+load index finished ...
+suffix = 0
+per-query output: results/phase5/runs/val50/B_s1/irange.efs64.csv
+per-query output: results/phase5/runs/val50/B_s1/irange.efs128.csv
+per-query output: results/phase5/runs/val50/B_s1/irange.efs256.csv
+ef:64, recall:0.9, qps:4557.89, dco:917, hop:69, cmp:930
+ef:128, recall:0.958, qps:2785.2, dco:1503, hop:132, cmp:1516
+ef:256, recall:0.984, qps:1632.12, dco:2431, hop:258, cmp:2444

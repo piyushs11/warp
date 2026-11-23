@@ -1,0 +1,52 @@
+{
+  "name": "val50",
+  "created": "2026-11-23 18:07:58",
+  "workload_source": "data/workload/workload_{A,B}.parquet",
+  "b_name": "km10000",
+  "split": "val",
+  "k": 10,
+  "seed": 5,
+  "groups": {
+    "A_s1": {
+      "pairs": 50,
+      "levels": {
+        "easy": 17,
+        "neutral": 17,
+        "hard": 16
+      },
+      "n_pass_min": 9993,
+      "n_pass_max": 10008
+    },
+    "A_s10": {
+      "pairs": 50,
+      "levels": {
+        "easy": 17,
+        "neutral": 17,
+        "hard": 16
+      },
+      "n_pass_min": 99993,
+      "n_pass_max": 100005
+    },
+    "B_s1": {
+      "pairs": 50,
+      "levels": {
+        "easy": 17,
+        "neutral": 17,
+        "hard": 16
+      },
+      "n_pass_min": 10000,
+      "n_pass_max": 10000
+    },
+    "B_s10": {
+      "pairs": 50,
+      "levels": {
+        "easy": 17,
+        "neutral": 17,
+        "hard": 16
+      },
+      "n_pass_min": 100000,
+      "n_pass_max": 100000
+    }
+  },
+  "seconds": 11.4
+}

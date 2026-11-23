@@ -1,0 +1,40 @@
+{
+  "created": "2026-11-23 16:00:01",
+  "N": 1000000,
+  "dim": 128,
+  "b_name": "km10000",
+  "workload_source": "data/workload/workload_{A,B}.parquet",
+  "workload_check": {
+    "A": {
+      "checked": 300,
+      "n_pass_mismatches": 0
+    },
+    "B": {
+      "checked": 300,
+      "n_pass_mismatches": 0
+    }
+  },
+  "files": {
+    "attr_A.bin": {
+      "bytes": 4000000,
+      "md5": "2000b391cc5616078fba7667d0d8d3df"
+    },
+    "attr_A.json": {
+      "bytes": 6889456,
+      "md5": "e8407f4738edd6f19772b8fd3be12dfa"
+    },
+    "attr_B.bin": {
+      "bytes": 4000000,
+      "md5": "e293da0011ba6ba1d1bf2d83bcb232fa"
+    },
+    "attr_B.json": {
+      "bytes": 6888900,
+      "md5": "6c9296c65ff8f01ca8d1d4e433ea08d4"
+    },
+    "base.bin": {
+      "bytes": 512000008,
+      "md5": "ab87f00affb3d226529f3ac4474e0481"
+    }
+  },
+  "seconds": 2.9
+}

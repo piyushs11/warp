@@ -1,0 +1,15 @@
+building HNSW -> data/backends/index/hnsw_M40_efc1000.index  (log results/phase5/build_logs/hnsw.log)
+HNSW done in 187 s
+building ACORN -> data/backends/index/acorn_M40_g25_Mb64.index  (log results/phase5/build_logs/acorn.log)
+ACORN done in 488 s
+building iRangeGraph (A) -> data/backends/index/irange_A_M40_efc1000.index  (log results/phase5/build_logs/irange_A.log)
+iRangeGraph (A) done in 3350 s
+building iRangeGraph (B) -> data/backends/index/irange_B_M40_efc1000.index  (log results/phase5/build_logs/irange_B.log)
+iRangeGraph (B) done in 2005 s
+total 4.9G
+-rw-rw-r-- 1 cc cc 1.1G Nov 23 16:21 acorn_M40_g25_Mb64.index
+-rw-rw-r-- 1 cc cc 809M Nov 23 16:13 hnsw_M40_efc1000.index
+-rw-rw-r-- 1 cc cc 3.9M Nov 23 17:17 irange_A_M40_efc1000.id2od
+-rw-rw-r-- 1 cc cc 1.5G Nov 23 17:17 irange_A_M40_efc1000.index
+-rw-rw-r-- 1 cc cc 3.9M Nov 23 17:50 irange_B_M40_efc1000.id2od
+-rw-rw-r-- 1 cc cc 1.6G Nov 23 17:50 irange_B_M40_efc1000.index
