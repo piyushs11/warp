@@ -1,0 +1,210 @@
+created: '2026-11-23 19:54:18'
+commit: f778053+dirty
+machine: warp-2 | Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz
+rule: cheapest ef (lowest median latency) with >= 90% of validation pairs at Recall@10
+  >= 0.9; else largest ef, unreliable
+ladder:
+- 16
+- 32
+- 64
+- 128
+- 256
+- 512
+- 1024
+- 2048
+tuned_on: val (sweep_val)
+params:
+  A:
+    '0.1':
+      acorn:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.0
+        lat_p50_ms: 0.12
+      hnsw_post:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.837
+        lat_p50_ms: 12.5485
+      irange:
+        ef: 16
+        unreliable: false
+        share_ok: 0.936
+        lat_p50_ms: 0.073
+    '1':
+      acorn:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.0
+        lat_p50_ms: 0.144
+      hnsw_post:
+        ef: 512
+        unreliable: false
+        share_ok: 0.9847
+        lat_p50_ms: 3.111
+      irange:
+        ef: 32
+        unreliable: false
+        share_ok: 0.9748
+        lat_p50_ms: 0.174
+    '5':
+      acorn:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.5363
+        lat_p50_ms: 10.082
+      hnsw_post:
+        ef: 128
+        unreliable: false
+        share_ok: 0.9295
+        lat_p50_ms: 1.063
+      irange:
+        ef: 32
+        unreliable: false
+        share_ok: 0.9297
+        lat_p50_ms: 0.209
+    '10':
+      acorn:
+        ef: 2048
+        unreliable: false
+        share_ok: 0.9028
+        lat_p50_ms: 11.559
+      hnsw_post:
+        ef: 128
+        unreliable: false
+        share_ok: 0.9853
+        lat_p50_ms: 1.069
+      irange:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9895
+        lat_p50_ms: 0.387
+    '25':
+      acorn:
+        ef: 256
+        unreliable: false
+        share_ok: 0.9287
+        lat_p50_ms: 1.5735
+      hnsw_post:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9532
+        lat_p50_ms: 0.576
+      irange:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9773
+        lat_p50_ms: 0.407
+    '50':
+      acorn:
+        ef: 128
+        unreliable: false
+        share_ok: 0.9332
+        lat_p50_ms: 1.154
+      hnsw_post:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9753
+        lat_p50_ms: 0.569
+      irange:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9693
+        lat_p50_ms: 0.396
+  B:
+    '0.1':
+      acorn:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.5337
+        lat_p50_ms: 2.151
+      hnsw_post:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.383
+        lat_p50_ms: 12.4105
+      irange:
+        ef: 32
+        unreliable: false
+        share_ok: 0.909
+        lat_p50_ms: 0.111
+    '1':
+      acorn:
+        ef: 2048
+        unreliable: false
+        share_ok: 0.9183
+        lat_p50_ms: 10.138
+      hnsw_post:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.4712
+        lat_p50_ms: 12.391
+      irange:
+        ef: 128
+        unreliable: false
+        share_ok: 0.9282
+        lat_p50_ms: 0.427
+    '5':
+      acorn:
+        ef: 2048
+        unreliable: false
+        share_ok: 0.9128
+        lat_p50_ms: 12.4895
+      hnsw_post:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.4958
+        lat_p50_ms: 12.263
+      irange:
+        ef: 256
+        unreliable: false
+        share_ok: 0.9608
+        lat_p50_ms: 1.059
+    '10':
+      acorn:
+        ef: 2048
+        unreliable: false
+        share_ok: 0.9382
+        lat_p50_ms: 14.3535
+      hnsw_post:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.5022
+        lat_p50_ms: 12.3775
+      irange:
+        ef: 256
+        unreliable: false
+        share_ok: 0.95
+        lat_p50_ms: 1.152
+    '25':
+      acorn:
+        ef: 2048
+        unreliable: false
+        share_ok: 0.9542
+        lat_p50_ms: 15.0745
+      hnsw_post:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.5478
+        lat_p50_ms: 12.333
+      irange:
+        ef: 256
+        unreliable: false
+        share_ok: 0.9355
+        lat_p50_ms: 1.2
+    '50':
+      acorn:
+        ef: 512
+        unreliable: false
+        share_ok: 0.9422
+        lat_p50_ms: 4.06
+      hnsw_post:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.7107
+        lat_p50_ms: 12.595
+      irange:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9135
+        lat_p50_ms: 0.335
