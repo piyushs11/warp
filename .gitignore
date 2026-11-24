@@ -2,3 +2,5 @@ data/
 acorn_old/
 acorn_orig/
 Miniconda3-*.sh
+__pycache__/
+*.pyc
