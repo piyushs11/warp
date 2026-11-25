@@ -1,0 +1,36 @@
+{
+  "splits": [
+    "train",
+    "val"
+  ],
+  "pairs": 288000,
+  "rule": "fastest backend with Recall@10 >= 0.9; safe backends within 3% form the oracle set; none safe = UNSAFE",
+  "variants": {
+    "A": {
+      "safe_pairs": 143427,
+      "unsafe_pairs": 573,
+      "buckets_with_no_backend_above_70pct": 0,
+      "mixed_buckets": [],
+      "H_W_given_s_bits": 0.4294,
+      "H_W_given_s_bin_bits": 0.4284,
+      "IG_bits": 0.001,
+      "IG_perm_mean_bits": 0.0001,
+      "p_value": 0.001,
+      "H1_supported": false
+    },
+    "B": {
+      "safe_pairs": 141159,
+      "unsafe_pairs": 2841,
+      "buckets_with_no_backend_above_70pct": 0,
+      "mixed_buckets": [],
+      "H_W_given_s_bits": 0.2784,
+      "H_W_given_s_bin_bits": 0.2528,
+      "IG_bits": 0.0256,
+      "IG_perm_mean_bits": 0.0001,
+      "p_value": 0.001,
+      "H1_supported": false
+    }
+  },
+  "gate": "H1 NOT supported on attribute B: report the negative result, still run the planners for completeness, and spend the remaining time on ablations.",
+  "control_A_IG_near_0": 0.001
+}
