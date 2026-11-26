@@ -1,0 +1,10 @@
+|--- log10_sigma_g <= -0.80
+|   |--- log10_sigma_g <= -1.30
+|   |   |--- class: irange
+|   |--- log10_sigma_g >  -1.30
+|   |   |--- class: irange
+|--- log10_sigma_g >  -0.80
+|   |--- log10_sigma_g <= -0.60
+|   |   |--- class: irange
+|   |--- log10_sigma_g >  -0.60
+|   |   |--- class: irange
