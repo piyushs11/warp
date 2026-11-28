@@ -81,17 +81,24 @@ def main():
 
         if any(parse_group(g)[2] == "test" for g in groups):
             h = sha256(args.frozen)
+            marker = (
+                MARKER
+                if os.path.normpath(args.frozen) == "configs/frozen_params.yaml"
+                else "results/bench/test_started_"
+                + os.path.splitext(os.path.basename(args.frozen))[0]
+                + ".json"
+            )
 
-            if os.path.exists(MARKER):
-                m = json.load(open(MARKER))
+            if os.path.exists(marker):
+                m = json.load(open(marker))
 
                 if m["frozen_sha256"] != h:
                     sys.exit(
-                        f"ERROR: {args.frozen} changed after the first test-set run ({MARKER}). "
+                        f"ERROR: {args.frozen} changed after the first test-set run ({marker}). "
                         "The plan forbids that."
                     )
             else:
-                os.makedirs(os.path.dirname(MARKER), exist_ok=True)
+                os.makedirs(os.path.dirname(marker), exist_ok=True)
 
                 json.dump(
                     {
@@ -99,11 +106,11 @@ def main():
                         "frozen_sha256": h,
                         "frozen_commit": frozen.get("commit"),
                     },
-                    open(MARKER, "w"),
+                    open(marker, "w"),
                     indent=2,
                 )
 
-                print(f"first test-set run: frozen settings locked ({MARKER})")
+                print(f"first test-set run: frozen settings locked ({marker})")
 
     jobs = []
 

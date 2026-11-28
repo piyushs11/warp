@@ -22,7 +22,7 @@ LADDER = [16, 32, 64, 128, 256, 512, 1024, 2048]
 METHODS = ['hnsw_post', 'acorn', 'irange']
 K = 10
 IN = 'data/backends/inputs'
-IDX = 'data/backends/index'
+IDX = os.environ.get('BENCH_IDX_DIR', 'data/backends/index')
 SETS = 'data/bench/sets'
 RUNS = 'results/bench/runs'
 
