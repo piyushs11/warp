@@ -1,0 +1,90 @@
+created: '2026-11-29 00:00:11'
+commit: 5de60d1+dirty
+machine: warp-2 | Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz
+rule: cheapest ef (lowest median latency) with >= 90% of validation pairs at Recall@10
+  >= 0.9; else largest ef, unreliable
+ladder:
+- 16
+- 32
+- 64
+- 128
+- 256
+- 512
+- 1024
+- 2048
+tuned_on: val (gamma12_sweep_val)
+params:
+  A:
+    '0.1':
+      acorn:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.0028
+        lat_p50_ms: 0.115
+    '1':
+      acorn:
+        ef: 128
+        unreliable: false
+        share_ok: 0.9648
+        lat_p50_ms: 2.276
+    '5':
+      acorn:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9738
+        lat_p50_ms: 1.296
+    '10':
+      acorn:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9752
+        lat_p50_ms: 1.368
+    '25':
+      acorn:
+        ef: 64
+        unreliable: false
+        share_ok: 0.9533
+        lat_p50_ms: 1.45
+    '50':
+      acorn:
+        ef: 64
+        unreliable: false
+        share_ok: 0.913
+        lat_p50_ms: 1.44
+  B:
+    '0.1':
+      acorn:
+        ef: 2048
+        unreliable: true
+        share_ok: 0.4918
+        lat_p50_ms: 5.078
+    '1':
+      acorn:
+        ef: 256
+        unreliable: false
+        share_ok: 0.9282
+        lat_p50_ms: 3.107
+    '5':
+      acorn:
+        ef: 512
+        unreliable: false
+        share_ok: 0.9388
+        lat_p50_ms: 6.825
+    '10':
+      acorn:
+        ef: 1024
+        unreliable: false
+        share_ok: 0.9685
+        lat_p50_ms: 13.661
+    '25':
+      acorn:
+        ef: 2048
+        unreliable: false
+        share_ok: 0.9545
+        lat_p50_ms: 26.8345
+    '50':
+      acorn:
+        ef: 512
+        unreliable: false
+        share_ok: 0.906
+        lat_p50_ms: 6.7175
