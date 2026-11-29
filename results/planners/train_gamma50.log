@@ -1,0 +1,11 @@
+[A] Planner A    : depth 2, min leaf 100, 4 leaves, val mean regret 0.0270, splits on ['log10_sigma_g'], leaves choose ['irange']
+[A] Planner B    : depth 2, min leaf 100, 4 leaves, val mean regret 1.1567, splits on ['log10_sigma_g', 'rho'], leaves choose ['irange']
+[A] Planner Bstar: depth 2, min leaf 100, 4 leaves, val mean regret 1.1567, splits on ['diag_rho_oracle', 'log10_sigma_g'], leaves choose ['irange']
+[A] fixed backends, val mean regret: {'hnsw_post': 29.6878, 'acorn': 5.669, 'irange': 0.0253}
+[B] Planner A    : depth 2, min leaf 100, 3 leaves, val mean regret 0.0046, splits on ['log10_sigma_g'], leaves choose ['irange']
+[B] Planner B    : depth 2, min leaf 100, 4 leaves, val mean regret 0.6168, splits on ['log10_sigma_g', 'sigma_l'], leaves choose ['irange']
+[B] Planner Bstar: depth 2, min leaf 100, 4 leaves, val mean regret 0.6168, splits on ['diag_local_rate_oracle', 'diag_rho_oracle', 'log10_sigma_g'], leaves choose ['irange']
+[B] fixed backends, val mean regret: {'hnsw_post': 34.6842, 'acorn': 20.6226, 'irange': 0.0038}
+H2 shortcut (A): Planner B always picks irange: its splits change no choice, so it is A plus a probe
+H2 shortcut (B): Planner B always picks irange: its splits change no choice, so it is A plus a probe
+frozen planners in results/planners/gamma50/ (commit planners.json, grid.csv, *_tree.*; keep the .joblib files)

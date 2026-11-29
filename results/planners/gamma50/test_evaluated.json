@@ -1,0 +1,11 @@
+{
+  "first_test_evaluation": "2026-11-29 05:09:03",
+  "planners": {
+    "A/A": "24ed1215ebb27282d013ed3461c20c3dec8cc6a79f686e52c9309dc53a7e039f",
+    "A/B": "7a8fd5b365a88da0666c299a11f890df2d81d3043c1c7acc4de3b527aafd0f6f",
+    "A/Bstar": "651535cbd581bb8878e25ad1331fc727299fcaefa8403be53e2de038eb674f98",
+    "B/A": "f574a820d34c66fdeae6e02ed70b2cfe696b09871c696d0eceb02fa6a9065775",
+    "B/B": "04a424151ed2abbf63ded51464fe5438f28ed932cd2aa8321776f8d9a1abd14e",
+    "B/Bstar": "28c04138aa33e329e7f260d61a5a1ae297cc63e5997298139509306800fc2c96"
+  }
+}
