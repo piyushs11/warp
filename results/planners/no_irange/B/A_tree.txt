@@ -1,0 +1,10 @@
+|--- log10_sigma_g <= -0.80
+|   |--- log10_sigma_g <= -2.50
+|   |   |--- class: acorn
+|   |--- log10_sigma_g >  -2.50
+|   |   |--- class: acorn
+|--- log10_sigma_g >  -0.80
+|   |--- log10_sigma_g <= -0.45
+|   |   |--- class: acorn
+|   |--- log10_sigma_g >  -0.45
+|   |   |--- class: acorn

@@ -1,0 +1,10 @@
+|--- log10_sigma_g <= -0.45
+|   |--- diag_local_rate_oracle <= 0.02
+|   |   |--- class: irange
+|   |--- diag_local_rate_oracle >  0.02
+|   |   |--- class: irange
+|--- log10_sigma_g >  -0.45
+|   |--- diag_local_rate_oracle <= 0.02
+|   |   |--- class: irange
+|   |--- diag_local_rate_oracle >  0.02
+|   |   |--- class: irange

@@ -1,0 +1,67 @@
+|--- rho <= 0.99
+|   |--- log10_sigma_g <= -0.80
+|   |   |--- rho <= 0.98
+|   |   |   |--- log10_sigma_g <= -2.50
+|   |   |   |   |--- rho <= -0.03
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- rho >  -0.03
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- log10_sigma_g >  -2.50
+|   |   |   |   |--- sigma_l <= 0.95
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- sigma_l >  0.95
+|   |   |   |   |   |--- class: acorn
+|   |   |--- rho >  0.98
+|   |   |   |--- log10_sigma_g <= -2.50
+|   |   |   |   |--- sigma_l <= 0.20
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- sigma_l >  0.20
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- log10_sigma_g >  -2.50
+|   |   |   |   |--- class: acorn
+|   |--- log10_sigma_g >  -0.80
+|   |   |--- log10_sigma_g <= -0.45
+|   |   |   |--- rho <= -0.89
+|   |   |   |   |--- class: acorn
+|   |   |   |--- rho >  -0.89
+|   |   |   |   |--- sigma_l <= 0.55
+|   |   |   |   |   |--- class: hnsw_post
+|   |   |   |   |--- sigma_l >  0.55
+|   |   |   |   |   |--- class: acorn
+|   |   |--- log10_sigma_g >  -0.45
+|   |   |   |--- rho <= 0.28
+|   |   |   |   |--- rho <= -0.94
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- rho >  -0.94
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- rho >  0.28
+|   |   |   |   |--- rho <= 0.33
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- rho >  0.33
+|   |   |   |   |   |--- class: acorn
+|--- rho >  0.99
+|   |--- sigma_l <= 0.33
+|   |   |--- sigma_l <= 0.30
+|   |   |   |--- sigma_l <= 0.27
+|   |   |   |   |--- class: acorn
+|   |   |   |--- sigma_l >  0.27
+|   |   |   |   |--- class: acorn
+|   |   |--- sigma_l >  0.30
+|   |   |   |--- class: acorn
+|   |--- sigma_l >  0.33
+|   |   |--- rho <= 1.00
+|   |   |   |--- rho <= 1.00
+|   |   |   |   |--- rho <= 1.00
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- rho >  1.00
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- rho >  1.00
+|   |   |   |   |--- class: acorn
+|   |   |--- rho >  1.00
+|   |   |   |--- rho <= 1.00
+|   |   |   |   |--- rho <= 1.00
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- rho >  1.00
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- rho >  1.00
+|   |   |   |   |--- class: acorn

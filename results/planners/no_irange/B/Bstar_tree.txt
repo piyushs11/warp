@@ -1,0 +1,73 @@
+|--- diag_rho_oracle <= 0.99
+|   |--- log10_sigma_g <= -0.80
+|   |   |--- diag_rho_oracle <= 0.98
+|   |   |   |--- log10_sigma_g <= -2.50
+|   |   |   |   |--- diag_rho_oracle <= -0.03
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_rho_oracle >  -0.03
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- log10_sigma_g >  -2.50
+|   |   |   |   |--- diag_local_rate_oracle <= 0.95
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_local_rate_oracle >  0.95
+|   |   |   |   |   |--- class: acorn
+|   |   |--- diag_rho_oracle >  0.98
+|   |   |   |--- log10_sigma_g <= -2.50
+|   |   |   |   |--- diag_rho_oracle <= 0.99
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_rho_oracle >  0.99
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- log10_sigma_g >  -2.50
+|   |   |   |   |--- class: acorn
+|   |--- log10_sigma_g >  -0.80
+|   |   |--- log10_sigma_g <= -0.45
+|   |   |   |--- diag_rho_oracle <= -0.89
+|   |   |   |   |--- class: acorn
+|   |   |   |--- diag_rho_oracle >  -0.89
+|   |   |   |   |--- diag_local_rate_oracle <= 0.55
+|   |   |   |   |   |--- class: hnsw_post
+|   |   |   |   |--- diag_local_rate_oracle >  0.55
+|   |   |   |   |   |--- class: acorn
+|   |   |--- log10_sigma_g >  -0.45
+|   |   |   |--- diag_local_rate_oracle <= 0.89
+|   |   |   |   |--- diag_local_rate_oracle <= 0.02
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_local_rate_oracle >  0.02
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- diag_local_rate_oracle >  0.89
+|   |   |   |   |--- diag_local_rate_oracle <= 0.95
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_local_rate_oracle >  0.95
+|   |   |   |   |   |--- class: acorn
+|--- diag_rho_oracle >  0.99
+|   |--- diag_rho_oracle <= 0.99
+|   |   |--- diag_local_rate_oracle <= 0.30
+|   |   |   |--- diag_rho_oracle <= 0.99
+|   |   |   |   |--- diag_rho_oracle <= 0.99
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_rho_oracle >  0.99
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- diag_rho_oracle >  0.99
+|   |   |   |   |--- class: acorn
+|   |   |--- diag_local_rate_oracle >  0.30
+|   |   |   |--- diag_rho_oracle <= 0.99
+|   |   |   |   |--- class: acorn
+|   |   |   |--- diag_rho_oracle >  0.99
+|   |   |   |   |--- class: acorn
+|   |--- diag_rho_oracle >  0.99
+|   |   |--- diag_rho_oracle <= 1.00
+|   |   |   |--- diag_rho_oracle <= 1.00
+|   |   |   |   |--- diag_local_rate_oracle <= 0.48
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_local_rate_oracle >  0.48
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- diag_rho_oracle >  1.00
+|   |   |   |   |--- class: acorn
+|   |   |--- diag_rho_oracle >  1.00
+|   |   |   |--- diag_local_rate_oracle <= 0.83
+|   |   |   |   |--- diag_rho_oracle <= 1.00
+|   |   |   |   |   |--- class: acorn
+|   |   |   |   |--- diag_rho_oracle >  1.00
+|   |   |   |   |   |--- class: acorn
+|   |   |   |--- diag_local_rate_oracle >  0.83
+|   |   |   |   |--- class: acorn

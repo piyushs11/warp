@@ -1,0 +1,11 @@
+[A] Planner A    : depth 2, min leaf 100, 4 leaves, val mean regret 0.0266, splits on ['log10_sigma_g'], leaves choose ['acorn', 'hnsw_post']
+[A] Planner B    : depth 2, min leaf 100, 4 leaves, val mean regret 0.2810, splits on ['log10_sigma_g'], leaves choose ['acorn', 'hnsw_post']
+[A] Planner Bstar: depth 2, min leaf 100, 4 leaves, val mean regret 0.2810, splits on ['log10_sigma_g'], leaves choose ['acorn', 'hnsw_post']
+[A] fixed backends, val mean regret: {'hnsw_post': 0.0606, 'acorn': 0.9319}
+[B] Planner A    : depth 2, min leaf 100, 4 leaves, val mean regret 0.0085, splits on ['log10_sigma_g'], leaves choose ['acorn']
+[B] Planner B    : depth 5, min leaf 100, 23 leaves, val mean regret 0.0452, splits on ['log10_sigma_g', 'rho', 'sigma_l'], leaves choose ['acorn', 'hnsw_post']
+[B] Planner Bstar: depth 5, min leaf 100, 25 leaves, val mean regret 0.0451, splits on ['diag_local_rate_oracle', 'diag_rho_oracle', 'log10_sigma_g'], leaves choose ['acorn', 'hnsw_post']
+[B] fixed backends, val mean regret: {'hnsw_post': 1.4248, 'acorn': 0.0084}
+H2 shortcut (A): Planner B NEVER splits on sigma_l / rho
+H2 shortcut (B): Planner B splits on sigma_l / rho
+frozen planners in results/planners/no_irange/ (commit planners.json, grid.csv, *_tree.*; keep the .joblib files)

@@ -1,0 +1,10 @@
+|--- log10_sigma_g <= -1.65
+|   |--- log10_sigma_g <= -2.50
+|   |   |--- class: hnsw_post
+|   |--- log10_sigma_g >  -2.50
+|   |   |--- class: acorn
+|--- log10_sigma_g >  -1.65
+|   |--- log10_sigma_g <= -1.30
+|   |   |--- class: hnsw_post
+|   |--- log10_sigma_g >  -1.30
+|   |   |--- class: hnsw_post

@@ -1,0 +1,410 @@
+{
+  "tag": "L64",
+  "created": "2026-11-27 16:47:10",
+  "features_dir": "results/processed/features_probe_L64",
+  "methods": [
+    "hnsw_post",
+    "acorn",
+    "irange"
+  ],
+  "grid": {
+    "max_depth": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "min_samples_leaf": [
+      20,
+      50,
+      100
+    ]
+  },
+  "regimes": {
+    "A": {
+      "train_pairs": 107580,
+      "train_unsafe_dropped": 420,
+      "train_label_counts": {
+        "irange": 96249,
+        "hnsw_post": 10615,
+        "acorn": 716
+      },
+      "fallback_ranking": {
+        "A 0.001": [
+          "irange",
+          "hnsw_post",
+          "acorn"
+        ],
+        "A 0.01": [
+          "hnsw_post",
+          "irange",
+          "acorn"
+        ],
+        "A 0.05": [
+          "acorn",
+          "hnsw_post",
+          "irange"
+        ],
+        "A 0.1": [
+          "irange",
+          "hnsw_post",
+          "acorn"
+        ],
+        "A 0.25": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "A 0.5": [
+          "hnsw_post",
+          "irange",
+          "acorn"
+        ]
+      },
+      "planners": {
+        "A": {
+          "features": [
+            "log10_sigma_g"
+          ],
+          "plan_cost": "plan_cost_A_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 0.0326,
+          "n_leaves": 4,
+          "features_used": [
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": false,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/L64/A/A.joblib",
+          "sha256": "2e187903f784097c233cc2ac038e3dc8ace99202bd2e8ab6b0a0cb3be0445848",
+          "bootstraps": [
+            {
+              "file": "results/planners/L64/A/A_boot0.joblib",
+              "sha256": "9551da1654b183b76433c6adb745072eaabcf4c1c1dc05e69a4f7d9b24b76448"
+            },
+            {
+              "file": "results/planners/L64/A/A_boot1.joblib",
+              "sha256": "40ef3cbaaf93d00d2bc7608232a4cec1baf942641ae305bdb8afb3e314e749e7"
+            },
+            {
+              "file": "results/planners/L64/A/A_boot2.joblib",
+              "sha256": "a02cc3c5cf7b51dfbad6b425677de8dad4051c89d6cae717fe92c187cedd19b0"
+            },
+            {
+              "file": "results/planners/L64/A/A_boot3.joblib",
+              "sha256": "92001a00f3d146352ed710fd48e54a8bbfe95b37bac2ec2a34b62f4791f23359"
+            },
+            {
+              "file": "results/planners/L64/A/A_boot4.joblib",
+              "sha256": "9cec81c15c2d49603f5cea4af3b7027818c28a2dd789bd3c40d4a0e7edb695dd"
+            }
+          ]
+        },
+        "B": {
+          "features": [
+            "log10_sigma_g",
+            "sigma_l",
+            "rho"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 2.2077,
+          "n_leaves": 4,
+          "features_used": [
+            "log10_sigma_g",
+            "rho"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/L64/A/B.joblib",
+          "sha256": "5defa7ca0f4debb1b3dde382bd8759b4fb941727fe6da8763018be4e77aba1eb",
+          "bootstraps": [
+            {
+              "file": "results/planners/L64/A/B_boot0.joblib",
+              "sha256": "bbd695fe3a2a057a751f3912d445589dd325dab477a8fe35c0fd60301b21a2e2"
+            },
+            {
+              "file": "results/planners/L64/A/B_boot1.joblib",
+              "sha256": "f43e23b50ed20913a1c89f5a4f78680ddaf105a6555df2949720894122500596"
+            },
+            {
+              "file": "results/planners/L64/A/B_boot2.joblib",
+              "sha256": "da15a93cf5b1b282f2b368cb0c8f0ff3228821fc96a63787f5b011662202b7ae"
+            },
+            {
+              "file": "results/planners/L64/A/B_boot3.joblib",
+              "sha256": "b360b8388d16f2e70bc17cb8b039b95acf72132cb65ba8ea99e96deec6ffad2c"
+            },
+            {
+              "file": "results/planners/L64/A/B_boot4.joblib",
+              "sha256": "d92df8113e479f03414d65e1f5eee8c56cf24cea6d0234ba5ac846a8198c2dc8"
+            }
+          ]
+        },
+        "Bstar": {
+          "features": [
+            "log10_sigma_g",
+            "diag_local_rate_oracle",
+            "diag_rho_oracle"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 2.2077,
+          "n_leaves": 4,
+          "features_used": [
+            "diag_rho_oracle",
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/L64/A/Bstar.joblib",
+          "sha256": "7abf0aca8b0f5d5013f6fbfb91716330d76414fd2bce25f151e80e35a4bd336b",
+          "bootstraps": [
+            {
+              "file": "results/planners/L64/A/Bstar_boot0.joblib",
+              "sha256": "55a7f16053eb7b7e8b0ea99d7b642f08fa8d2bf50bb0a2bac968a7b96e5a5a55"
+            },
+            {
+              "file": "results/planners/L64/A/Bstar_boot1.joblib",
+              "sha256": "563f96f1c97f93baf6394f274acf153c0e4e4b31283a79b7564facb65027a243"
+            },
+            {
+              "file": "results/planners/L64/A/Bstar_boot2.joblib",
+              "sha256": "e6d7e300df09567e644b32a281d7bccd800e3aead45b24923977e9beffd0130a"
+            },
+            {
+              "file": "results/planners/L64/A/Bstar_boot3.joblib",
+              "sha256": "39ac9988121ba7c15c638c21de95a7b69285dca4783dc123f07608d094f50266"
+            },
+            {
+              "file": "results/planners/L64/A/Bstar_boot4.joblib",
+              "sha256": "5a33ea92c1a69ccc4aa81be3e4cc7cf98985a6183d73a276cafb64d8462ebe0b"
+            }
+          ]
+        }
+      },
+      "val_fixed": {
+        "hnsw_post": 29.6725,
+        "acorn": 5.7348,
+        "irange": 0.0309
+      }
+    },
+    "B": {
+      "train_pairs": 105900,
+      "train_unsafe_dropped": 2100,
+      "train_label_counts": {
+        "irange": 100723,
+        "acorn": 5129,
+        "hnsw_post": 48
+      },
+      "fallback_ranking": {
+        "B 0.001": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 0.01": [
+          "acorn",
+          "irange",
+          "hnsw_post"
+        ],
+        "B 0.05": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 0.1": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 0.25": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 0.5": [
+          "acorn",
+          "irange",
+          "hnsw_post"
+        ]
+      },
+      "planners": {
+        "A": {
+          "features": [
+            "log10_sigma_g"
+          ],
+          "plan_cost": "plan_cost_A_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 0.0044,
+          "n_leaves": 3,
+          "features_used": [
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": false,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/L64/B/A.joblib",
+          "sha256": "cf5243289724a351f48e5d31895b31c19329d9038b7de565d4ff50a6849609e3",
+          "bootstraps": [
+            {
+              "file": "results/planners/L64/B/A_boot0.joblib",
+              "sha256": "5270d01126c1b01093160287a4ee7e61ad24c99dfa6d6aa2c07d3dd2c688b35b"
+            },
+            {
+              "file": "results/planners/L64/B/A_boot1.joblib",
+              "sha256": "b0057c73d485d6a10846c81229c3b874bfb3defd57cf44ea599d8cf223e148e2"
+            },
+            {
+              "file": "results/planners/L64/B/A_boot2.joblib",
+              "sha256": "1a56a31838bb8b29c525a5641590969813a87266de29593ff677305b98d7634e"
+            },
+            {
+              "file": "results/planners/L64/B/A_boot3.joblib",
+              "sha256": "3f955cfd7fae22066959a6de4889f0ed859e6c3954f0e55ff2defa37e68eff5d"
+            },
+            {
+              "file": "results/planners/L64/B/A_boot4.joblib",
+              "sha256": "28f2ef2ca131e7d588d036c53f9efc6b480331e85e61a0d57ebf4216aa356f30"
+            }
+          ]
+        },
+        "B": {
+          "features": [
+            "log10_sigma_g",
+            "sigma_l",
+            "rho"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 1.1786,
+          "n_leaves": 4,
+          "features_used": [
+            "log10_sigma_g",
+            "rho",
+            "sigma_l"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/L64/B/B.joblib",
+          "sha256": "15099155911c9c47600fcd63b8af0ad5a4b3e16277873fcdfd9de556fd3efa9a",
+          "bootstraps": [
+            {
+              "file": "results/planners/L64/B/B_boot0.joblib",
+              "sha256": "b8042e279d4b2e5c58c50be3caae3b42bbb70a00279b76d233232bc500f550ca"
+            },
+            {
+              "file": "results/planners/L64/B/B_boot1.joblib",
+              "sha256": "c469cc81dce226e89232344faf7b2f3d5cd2104d83b59ee24b887a5aa13d79e7"
+            },
+            {
+              "file": "results/planners/L64/B/B_boot2.joblib",
+              "sha256": "a6aa8b9691a59085b28bbe5e9afdf5cc64b09938f18a6ac0d3fa18d73369088b"
+            },
+            {
+              "file": "results/planners/L64/B/B_boot3.joblib",
+              "sha256": "605c8fbeb9f7d9be736246d0188e9d0cd36ec6456123744583d57158b2fb057c"
+            },
+            {
+              "file": "results/planners/L64/B/B_boot4.joblib",
+              "sha256": "45933c6af3cf39448ce76b629248be7a3f954f045b9f395af64f92cf0009ea73"
+            }
+          ]
+        },
+        "Bstar": {
+          "features": [
+            "log10_sigma_g",
+            "diag_local_rate_oracle",
+            "diag_rho_oracle"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 1.1786,
+          "n_leaves": 4,
+          "features_used": [
+            "diag_local_rate_oracle",
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/L64/B/Bstar.joblib",
+          "sha256": "16caa4f5385d5e4cd7ec3dca8b57c72edf54d783b189e3ffd0fc869ffd2c1b8b",
+          "bootstraps": [
+            {
+              "file": "results/planners/L64/B/Bstar_boot0.joblib",
+              "sha256": "932ecb40fac61ce28a9e09b93402edee296ce84b14e5a93fbc0a52ebde32ce34"
+            },
+            {
+              "file": "results/planners/L64/B/Bstar_boot1.joblib",
+              "sha256": "6741df733dac635c439096353c0426c52cc6d3229e0f27ba2ad69f32f3038864"
+            },
+            {
+              "file": "results/planners/L64/B/Bstar_boot2.joblib",
+              "sha256": "c5a2018281c18d1fccb225f2dfcd7c21b1d08f1c4b15bfdf765b61d8dfa04879"
+            },
+            {
+              "file": "results/planners/L64/B/Bstar_boot3.joblib",
+              "sha256": "2fe061cc400a636a9d06954b158efce152998a9b0a5187a4e0576ca41a79889c"
+            },
+            {
+              "file": "results/planners/L64/B/Bstar_boot4.joblib",
+              "sha256": "883928350f1e919ef2c57c3f1d65bb20c083f0e2ec707e539bfb1990de32e80d"
+            }
+          ]
+        }
+      },
+      "val_fixed": {
+        "hnsw_post": 34.3204,
+        "acorn": 19.4065,
+        "irange": 0.0035
+      }
+    }
+  }
+}

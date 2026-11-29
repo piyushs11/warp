@@ -1,0 +1,331 @@
+{
+  "tag": "no_irange",
+  "split": "test",
+  "methods": [
+    "hnsw_post",
+    "acorn"
+  ],
+  "features_dir": "results/processed/features",
+  "regimes": {
+    "A": {
+      "trained_on": "A",
+      "evaluated_on": "A",
+      "pairs": 36000,
+      "best_fixed_on_val": "always_hnsw_post",
+      "fallback_ranking": {
+        "A 0.1%": [
+          "hnsw_post",
+          "acorn"
+        ],
+        "A 1%": [
+          "hnsw_post",
+          "acorn"
+        ],
+        "A 5%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "A 10%": [
+          "hnsw_post",
+          "acorn"
+        ],
+        "A 25%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "A 50%": [
+          "hnsw_post",
+          "acorn"
+        ]
+      },
+      "negative_regret_pairs": {
+        "always_hnsw_post": 0,
+        "always_acorn": 0,
+        "planner_A": 0,
+        "planner_B": 0,
+        "planner_Bstar": 0,
+        "oracle": 0
+      },
+      "H2": {
+        "mean_regret_A_minus_B": -0.30409128512896183,
+        "ci95": [
+          -0.30564198034374607,
+          -0.3027020784182253
+        ],
+        "holds": false,
+        "wilcoxon_p": 0.0,
+        "mcnemar": {
+          "A_only_correct": 0,
+          "B_only_correct": 0,
+          "p": 1.0
+        }
+      },
+      "B_without_probe_cost_minus": {
+        "diff_A_minus_Bfree": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Bstar": {
+        "diff_A_minus_Bstar": -0.30410221344317373,
+        "ci95": [
+          -0.30564198034374607,
+          -0.3027020784182253
+        ]
+      },
+      "H3": {
+        "probe_share_of_B_e2e": 0.2068881449270282,
+        "by_selectivity": {
+          "0.1%": 0.0174,
+          "1%": 0.0984,
+          "5%": 0.2289,
+          "10%": 0.2181,
+          "25%": 0.3143,
+          "50%": 0.3345
+        },
+        "passes": false
+      },
+      "stability": {
+        "A": {
+          "mean": 0.022712292532492892,
+          "min": 0.0227015819155411,
+          "max": 0.022720150777966745,
+          "sd": 8.780464304617918e-06
+        },
+        "B": {
+          "mean": 0.32680357766145474,
+          "min": 0.32679286704450294,
+          "max": 0.32681143590692857,
+          "sd": 8.780464304609002e-06
+        }
+      },
+      "unsafe_by_bucket": {
+        "0.1%": 918,
+        "1%": 7,
+        "5%": 35,
+        "10%": 10,
+        "25%": 56,
+        "50%": 49
+      },
+      "outcome": [
+        "H1 fails on A and B -> negative result: the local signal is not needed on this workload",
+        "No planner gain over Planner A, even with a free or a perfect probe"
+      ]
+    },
+    "B": {
+      "trained_on": "B",
+      "evaluated_on": "B",
+      "pairs": 36000,
+      "best_fixed_on_val": "always_acorn",
+      "fallback_ranking": {
+        "B 0.1%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 1%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 5%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 10%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 25%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 50%": [
+          "acorn",
+          "hnsw_post"
+        ]
+      },
+      "negative_regret_pairs": {
+        "always_hnsw_post": 0,
+        "always_acorn": 0,
+        "planner_A": 0,
+        "planner_B": 0,
+        "planner_Bstar": 0,
+        "oracle": 0
+      },
+      "H2": {
+        "mean_regret_A_minus_B": -0.041690153513380734,
+        "ci95": [
+          -0.04212906152910043,
+          -0.041269646091455545
+        ],
+        "holds": false,
+        "wilcoxon_p": 0.0,
+        "mcnemar": {
+          "A_only_correct": 307,
+          "B_only_correct": 372,
+          "p": 0.013986260526212846
+        }
+      },
+      "B_without_probe_cost_minus": {
+        "diff_A_minus_Bfree": 0.0002724412076653596,
+        "ci95": [
+          -6.51969405200095e-06,
+          0.0005465978860481549
+        ]
+      },
+      "Bstar": {
+        "diff_A_minus_Bstar": -0.04171437835418387,
+        "ci95": [
+          -0.0421600403503653,
+          -0.04129477171220923
+        ]
+      },
+      "H3": {
+        "probe_share_of_B_e2e": 0.02761882666587992,
+        "by_selectivity": {
+          "0.1%": 0.0222,
+          "1%": 0.0667,
+          "5%": 0.0294,
+          "10%": 0.0297,
+          "25%": 0.0138,
+          "50%": 0.0319
+        },
+        "passes": true
+      },
+      "stability": {
+        "A": {
+          "mean": 0.0064399672517582,
+          "min": 0.006439967251758199,
+          "max": 0.006439967251758199,
+          "sd": 8.673617379884035e-19
+        },
+        "B": {
+          "mean": 0.04817158159605593,
+          "min": 0.04813012076513894,
+          "max": 0.048337424919723926,
+          "sd": 8.292166183399564e-05
+        }
+      },
+      "unsafe_by_bucket": {
+        "0.1%": 1033,
+        "1%": 310,
+        "5%": 286,
+        "10%": 413,
+        "25%": 521,
+        "50%": 459
+      },
+      "outcome": [
+        "H1 fails on A and B -> negative result: the local signal is not needed on this workload",
+        "No planner gain over Planner A, even with a free or a perfect probe",
+        "Both planners are worse than the best fixed backend (always_acorn)"
+      ]
+    },
+    "A2B": {
+      "trained_on": "A",
+      "evaluated_on": "B",
+      "pairs": 36000,
+      "best_fixed_on_val": "always_acorn",
+      "fallback_ranking": {
+        "B 0.1%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 1%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 5%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 10%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 25%": [
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 50%": [
+          "acorn",
+          "hnsw_post"
+        ]
+      },
+      "negative_regret_pairs": {
+        "always_hnsw_post": 0,
+        "always_acorn": 0,
+        "planner_A": 0,
+        "planner_B": 0,
+        "planner_Bstar": 0,
+        "oracle": 0
+      },
+      "H2": {
+        "mean_regret_A_minus_B": -0.04196168498745201,
+        "ci95": [
+          -0.04228608383278573,
+          -0.04165890087502359
+        ],
+        "holds": false,
+        "wilcoxon_p": 0.0,
+        "mcnemar": {
+          "A_only_correct": 0,
+          "B_only_correct": 0,
+          "p": 1.0
+        }
+      },
+      "B_without_probe_cost_minus": {
+        "diff_A_minus_Bfree": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Bstar": {
+        "diff_A_minus_Bstar": -0.04195909158221365,
+        "ci95": [
+          -0.04228608383278573,
+          -0.04165890087502359
+        ]
+      },
+      "H3": {
+        "probe_share_of_B_e2e": 0.015651392144699232,
+        "by_selectivity": {
+          "0.1%": 0.0157,
+          "1%": 0.0667,
+          "5%": 0.0136,
+          "10%": 0.0151,
+          "25%": 0.0132,
+          "50%": 0.0154
+        },
+        "passes": true
+      },
+      "stability": {
+        "A": {
+          "mean": 0.8463324838067026,
+          "min": 0.8463324838067026,
+          "max": 0.8463324838067026,
+          "sd": 0.0
+        },
+        "B": {
+          "mean": 0.8882941687941546,
+          "min": 0.8882941687941546,
+          "max": 0.8882941687941546,
+          "sd": 0.0
+        }
+      },
+      "unsafe_by_bucket": {
+        "0.1%": 1033,
+        "1%": 310,
+        "5%": 286,
+        "10%": 413,
+        "25%": 521,
+        "50%": 459
+      },
+      "outcome": [
+        "H1 fails on A and B -> negative result: the local signal is not needed on this workload",
+        "No planner gain over Planner A, even with a free or a perfect probe",
+        "Both planners are worse than the best fixed backend (always_acorn)"
+      ]
+    }
+  }
+}

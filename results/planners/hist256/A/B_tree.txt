@@ -1,0 +1,46 @@
+|--- log10_sigma_g <= -0.80
+|   |--- log10_sigma_g <= -1.30
+|   |   |--- log10_sigma_g <= -2.01
+|   |   |   |--- rho <= 0.94
+|   |   |   |   |--- class: irange
+|   |   |   |--- rho >  0.94
+|   |   |   |   |--- class: irange
+|   |   |--- log10_sigma_g >  -2.01
+|   |   |   |--- sigma_l <= 0.02
+|   |   |   |   |--- class: irange
+|   |   |   |--- sigma_l >  0.02
+|   |   |   |   |--- class: irange
+|   |--- log10_sigma_g >  -1.30
+|   |   |--- log10_sigma_g <= -1.15
+|   |   |   |--- rho <= 0.11
+|   |   |   |   |--- class: irange
+|   |   |   |--- rho >  0.11
+|   |   |   |   |--- class: irange
+|   |   |--- log10_sigma_g >  -1.15
+|   |   |   |--- rho <= -0.03
+|   |   |   |   |--- class: irange
+|   |   |   |--- rho >  -0.03
+|   |   |   |   |--- class: irange
+|--- log10_sigma_g >  -0.80
+|   |--- rho <= -0.07
+|   |   |--- log10_sigma_g <= -0.30
+|   |   |   |--- rho <= -0.07
+|   |   |   |   |--- class: irange
+|   |   |   |--- rho >  -0.07
+|   |   |   |   |--- class: hnsw_post
+|   |   |--- log10_sigma_g >  -0.30
+|   |   |   |--- log10_sigma_g <= -0.30
+|   |   |   |   |--- class: irange
+|   |   |   |--- log10_sigma_g >  -0.30
+|   |   |   |   |--- class: irange
+|   |--- rho >  -0.07
+|   |   |--- log10_sigma_g <= -0.30
+|   |   |   |--- log10_sigma_g <= -0.30
+|   |   |   |   |--- class: irange
+|   |   |   |--- log10_sigma_g >  -0.30
+|   |   |   |   |--- class: irange
+|   |   |--- log10_sigma_g >  -0.30
+|   |   |   |--- log10_sigma_g <= -0.30
+|   |   |   |   |--- class: irange
+|   |   |   |--- log10_sigma_g >  -0.30
+|   |   |   |   |--- class: irange

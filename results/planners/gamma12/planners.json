@@ -1,0 +1,409 @@
+{
+  "tag": "gamma12",
+  "created": "2026-11-29 02:01:32",
+  "features_dir": "results/processed/features_gamma12",
+  "methods": [
+    "hnsw_post",
+    "acorn",
+    "irange"
+  ],
+  "grid": {
+    "max_depth": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "min_samples_leaf": [
+      20,
+      50,
+      100
+    ]
+  },
+  "regimes": {
+    "A": {
+      "train_pairs": 107590,
+      "train_unsafe_dropped": 410,
+      "train_label_counts": {
+        "irange": 96249,
+        "hnsw_post": 10617,
+        "acorn": 724
+      },
+      "fallback_ranking": {
+        "A 0.001": [
+          "irange",
+          "hnsw_post",
+          "acorn"
+        ],
+        "A 0.01": [
+          "hnsw_post",
+          "irange",
+          "acorn"
+        ],
+        "A 0.05": [
+          "acorn",
+          "hnsw_post",
+          "irange"
+        ],
+        "A 0.1": [
+          "irange",
+          "hnsw_post",
+          "acorn"
+        ],
+        "A 0.25": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "A 0.5": [
+          "hnsw_post",
+          "irange",
+          "acorn"
+        ]
+      },
+      "planners": {
+        "A": {
+          "features": [
+            "log10_sigma_g"
+          ],
+          "plan_cost": "plan_cost_A_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 0.0321,
+          "n_leaves": 4,
+          "features_used": [
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": false,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/gamma12/A/A.joblib",
+          "sha256": "45554ebdc3af1625d9363fd08cc7c6afc342925fc236eef802abc2b5c60e0ed2",
+          "bootstraps": [
+            {
+              "file": "results/planners/gamma12/A/A_boot0.joblib",
+              "sha256": "467c3a3a6ce06c8ced408f11d6496d2e0f1ea8f2c5ad35d69e3feaed87eadfc3"
+            },
+            {
+              "file": "results/planners/gamma12/A/A_boot1.joblib",
+              "sha256": "5777876cfe4a139e3caf3bb1c29fc86a91ad86c2494e9d9cc80ee9b503e1d937"
+            },
+            {
+              "file": "results/planners/gamma12/A/A_boot2.joblib",
+              "sha256": "65280bdc4f410526255a47a80d4878e51318708992def16ca1db4a994649c3c1"
+            },
+            {
+              "file": "results/planners/gamma12/A/A_boot3.joblib",
+              "sha256": "c26c0fd03626d4066520faf85c65ac43cdc0157340aa4ed893e8474ee631f3eb"
+            },
+            {
+              "file": "results/planners/gamma12/A/A_boot4.joblib",
+              "sha256": "655a1dea7f114c0de260d9144625bed355782cc02d3ec4aefedb8b78766832ec"
+            }
+          ]
+        },
+        "B": {
+          "features": [
+            "log10_sigma_g",
+            "sigma_l",
+            "rho"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 1.1622,
+          "n_leaves": 4,
+          "features_used": [
+            "log10_sigma_g",
+            "rho"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/gamma12/A/B.joblib",
+          "sha256": "a6905d9790b02a8f94aa47e234c864021c479c6132b3cb5d5c606d0150d34244",
+          "bootstraps": [
+            {
+              "file": "results/planners/gamma12/A/B_boot0.joblib",
+              "sha256": "02c0f2e93ceca08aa46b16f3d678bdd5170a3a7a86c2a71c0a580f4d4c3306c4"
+            },
+            {
+              "file": "results/planners/gamma12/A/B_boot1.joblib",
+              "sha256": "5f55cadc726ee2beb7b5647958c121ad0ad0950214d8437db48d77d2737176ab"
+            },
+            {
+              "file": "results/planners/gamma12/A/B_boot2.joblib",
+              "sha256": "d316027588b8cc9ea975848fc1640a4fca3952a81d3e454f675ba6d052a81660"
+            },
+            {
+              "file": "results/planners/gamma12/A/B_boot3.joblib",
+              "sha256": "9a4c98f85d92112bb9b0d50bdbd6d86f09deb3b2d5d175402759cfdc9df1484e"
+            },
+            {
+              "file": "results/planners/gamma12/A/B_boot4.joblib",
+              "sha256": "f1878623fb205f3ad2444788565b14b512a986fd1572c5355e65e2eabdbfd053"
+            }
+          ]
+        },
+        "Bstar": {
+          "features": [
+            "log10_sigma_g",
+            "diag_local_rate_oracle",
+            "diag_rho_oracle"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 1.1622,
+          "n_leaves": 4,
+          "features_used": [
+            "diag_rho_oracle",
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/gamma12/A/Bstar.joblib",
+          "sha256": "18e9d3173d95d135436ce40ea915dd4fcea855469d32666af02a37994b0139fe",
+          "bootstraps": [
+            {
+              "file": "results/planners/gamma12/A/Bstar_boot0.joblib",
+              "sha256": "178de6d70518d8e5557d3535f792b54f395bea1e5a47bfe876ab188664e59d28"
+            },
+            {
+              "file": "results/planners/gamma12/A/Bstar_boot1.joblib",
+              "sha256": "322c77ac7b049e3bfd1a21dbad66202d2d8bad589374063d636db30e9e57cebc"
+            },
+            {
+              "file": "results/planners/gamma12/A/Bstar_boot2.joblib",
+              "sha256": "7d55c721d1170c1c8c12f299ba5a35a2aa3ad65b2ec345f4766ee9187a3faf11"
+            },
+            {
+              "file": "results/planners/gamma12/A/Bstar_boot3.joblib",
+              "sha256": "80a42cb77dbf7c5dabbf5cfb480aaac01aaa77e5787ba5717f8210ed4c8fa3a7"
+            },
+            {
+              "file": "results/planners/gamma12/A/Bstar_boot4.joblib",
+              "sha256": "7664dc2f111e998f32165654d4a68b4c2ca6964b7394b97873bbf18f84b36ea2"
+            }
+          ]
+        }
+      },
+      "val_fixed": {
+        "hnsw_post": 29.6675,
+        "acorn": 4.9692,
+        "irange": 0.0303
+      }
+    },
+    "B": {
+      "train_pairs": 105636,
+      "train_unsafe_dropped": 2364,
+      "train_label_counts": {
+        "irange": 100723,
+        "acorn": 4845,
+        "hnsw_post": 68
+      },
+      "fallback_ranking": {
+        "B 0.001": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 0.01": [
+          "acorn",
+          "irange",
+          "hnsw_post"
+        ],
+        "B 0.05": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ],
+        "B 0.1": [
+          "acorn",
+          "irange",
+          "hnsw_post"
+        ],
+        "B 0.25": [
+          "acorn",
+          "irange",
+          "hnsw_post"
+        ],
+        "B 0.5": [
+          "irange",
+          "acorn",
+          "hnsw_post"
+        ]
+      },
+      "planners": {
+        "A": {
+          "features": [
+            "log10_sigma_g"
+          ],
+          "plan_cost": "plan_cost_A_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 0.004,
+          "n_leaves": 3,
+          "features_used": [
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": false,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/gamma12/B/A.joblib",
+          "sha256": "2fad6f902f4a8d30f02b63d8b63ba4328668481141c78e05fe6f8dd17042c65b",
+          "bootstraps": [
+            {
+              "file": "results/planners/gamma12/B/A_boot0.joblib",
+              "sha256": "a2f7b3c4d2ef29093fb5f03e737be6f4c74f70a93c65e580a1c92639b82b9cdb"
+            },
+            {
+              "file": "results/planners/gamma12/B/A_boot1.joblib",
+              "sha256": "ef37353f34684db45aa4c5d1a27a7a2af359fd9361c77d106d3ee27d8c6bb84b"
+            },
+            {
+              "file": "results/planners/gamma12/B/A_boot2.joblib",
+              "sha256": "af63b671ebbe722084eee79c2b2eced128935e047161c097791ae04b377754f1"
+            },
+            {
+              "file": "results/planners/gamma12/B/A_boot3.joblib",
+              "sha256": "f167017b794d38a3ad72d36e4b3c0e408ad0d18ed05c9ee58861e7b46877baa4"
+            },
+            {
+              "file": "results/planners/gamma12/B/A_boot4.joblib",
+              "sha256": "e9559bc72a2e76a9ac2b43b8b7b694781da7d314f03b167e97dcd630e3829e23"
+            }
+          ]
+        },
+        "B": {
+          "features": [
+            "log10_sigma_g",
+            "sigma_l",
+            "rho"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 0.6198,
+          "n_leaves": 4,
+          "features_used": [
+            "log10_sigma_g",
+            "sigma_l"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/gamma12/B/B.joblib",
+          "sha256": "14025d357b34fcd5498996a9b7473babcb439c2c93fb21767c5e90070e976871",
+          "bootstraps": [
+            {
+              "file": "results/planners/gamma12/B/B_boot0.joblib",
+              "sha256": "ddc84b49faeecd379ee60da9bcc7edb8f601c0f507fb1528b7c610afba61608c"
+            },
+            {
+              "file": "results/planners/gamma12/B/B_boot1.joblib",
+              "sha256": "9c6d4c808fb1873e2f4a8a995b9b3068dd29e50e5c3e025851666f3e34d06813"
+            },
+            {
+              "file": "results/planners/gamma12/B/B_boot2.joblib",
+              "sha256": "62d55d127b963c11f2a2c42ed10104c02c871a9637804ce664c3a3e2f1fa28f6"
+            },
+            {
+              "file": "results/planners/gamma12/B/B_boot3.joblib",
+              "sha256": "4caeb22c5889ccb3afb23d82e84d3c6233e523387a1693ffcbe6ba2b81f377a1"
+            },
+            {
+              "file": "results/planners/gamma12/B/B_boot4.joblib",
+              "sha256": "7b6900a202deb710952548be77f57b0322dd5f65be2143784ea33572b79ee602"
+            }
+          ]
+        },
+        "Bstar": {
+          "features": [
+            "log10_sigma_g",
+            "diag_local_rate_oracle",
+            "diag_rho_oracle"
+          ],
+          "plan_cost": "plan_cost_B_ms",
+          "max_depth": 2,
+          "min_samples_leaf": 100,
+          "val_mean_regret": 0.6198,
+          "n_leaves": 4,
+          "features_used": [
+            "diag_local_rate_oracle",
+            "log10_sigma_g"
+          ],
+          "uses_local_signal": true,
+          "leaf_choices": [
+            "irange"
+          ],
+          "classes": [
+            "acorn",
+            "hnsw_post",
+            "irange"
+          ],
+          "file": "results/planners/gamma12/B/Bstar.joblib",
+          "sha256": "2ad30b3deebd44c6ebe7dfdaf5dec9dcdccfb23cde5634124da3b9cacaf1c5f7",
+          "bootstraps": [
+            {
+              "file": "results/planners/gamma12/B/Bstar_boot0.joblib",
+              "sha256": "60eeb3ea4ac57730cb69f3caae2a408c1fab714fca000a62fe03778e7f507332"
+            },
+            {
+              "file": "results/planners/gamma12/B/Bstar_boot1.joblib",
+              "sha256": "be1b2598d81fd8796c5cd28d0e0d90cd92f2929ec989b5e3a5aa4ab069fb7edc"
+            },
+            {
+              "file": "results/planners/gamma12/B/Bstar_boot2.joblib",
+              "sha256": "88f9da00a8a079f9d2a0c7bde5bbdf652f301f33e35c0fa90bb514490b425ffc"
+            },
+            {
+              "file": "results/planners/gamma12/B/Bstar_boot3.joblib",
+              "sha256": "faa26a6d0c14ef0d3221c3ca1d5690fa445bbce8acd7d60ef1f34378d7384cdd"
+            },
+            {
+              "file": "results/planners/gamma12/B/Bstar_boot4.joblib",
+              "sha256": "4f6248ff4fd43b1b794a5242756394481b517989075150257d70dc48b3810ed0"
+            }
+          ]
+        }
+      },
+      "val_fixed": {
+        "hnsw_post": 35.8389,
+        "acorn": 17.7099,
+        "irange": 0.0032
+      }
+    }
+  }
+}

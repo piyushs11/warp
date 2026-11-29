@@ -1,0 +1,40 @@
+first test-set run: frozen settings locked (results/bench/test_started_frozen_params_gamma12.json)
+frozen_test_gamma12: 12 groups, 36 jobs to run on cores [13]
+[1/36] ok  A_s0.1_test acorn ef=[2048] rep=1 core=13 18.0s
+[2/36] ok  B_s0.1_test acorn ef=[2048] rep=1 core=13 42.0s
+[3/36] ok  B_s25_test acorn ef=[2048] rep=1 core=13 164.0s
+[4/36] ok  B_s10_test acorn ef=[1024] rep=1 core=13 87.9s
+[5/36] ok  B_s50_test acorn ef=[512] rep=1 core=13 55.3s
+[6/36] ok  B_s5_test acorn ef=[512] rep=1 core=13 51.2s
+[7/36] ok  B_s1_test acorn ef=[256] rep=1 core=13 30.2s
+[8/36] ok  A_s1_test acorn ef=[128] rep=1 core=13 27.5s
+[9/36] ok  A_s10_test acorn ef=[64] rep=1 core=13 27.4s
+[10/36] ok  A_s25_test acorn ef=[64] rep=1 core=13 32.5s
+[11/36] ok  A_s50_test acorn ef=[64] rep=1 core=13 32.8s
+[12/36] ok  A_s5_test acorn ef=[64] rep=1 core=13 25.2s
+[13/36] ok  A_s0.1_test acorn ef=[2048] rep=2 core=13 18.1s
+[14/36] ok  B_s0.1_test acorn ef=[2048] rep=2 core=13 42.1s
+[15/36] ok  B_s25_test acorn ef=[2048] rep=2 core=13 164.0s
+[16/36] ok  B_s10_test acorn ef=[1024] rep=2 core=13 87.8s
+[17/36] ok  B_s50_test acorn ef=[512] rep=2 core=13 55.2s
+[18/36] ok  B_s5_test acorn ef=[512] rep=2 core=13 51.3s
+[19/36] ok  B_s1_test acorn ef=[256] rep=2 core=13 30.3s
+[20/36] ok  A_s1_test acorn ef=[128] rep=2 core=13 27.5s
+[21/36] ok  A_s10_test acorn ef=[64] rep=2 core=13 27.4s
+[22/36] ok  A_s25_test acorn ef=[64] rep=2 core=13 32.5s
+[23/36] ok  A_s50_test acorn ef=[64] rep=2 core=13 32.8s
+[24/36] ok  A_s5_test acorn ef=[64] rep=2 core=13 25.2s
+[25/36] ok  A_s0.1_test acorn ef=[2048] rep=3 core=13 18.0s
+[26/36] ok  B_s0.1_test acorn ef=[2048] rep=3 core=13 42.0s
+[27/36] ok  B_s25_test acorn ef=[2048] rep=3 core=13 164.3s
+[28/36] ok  B_s10_test acorn ef=[1024] rep=3 core=13 88.0s
+[29/36] ok  B_s50_test acorn ef=[512] rep=3 core=13 55.4s
+[30/36] ok  B_s5_test acorn ef=[512] rep=3 core=13 51.3s
+[31/36] ok  B_s1_test acorn ef=[256] rep=3 core=13 30.2s
+[32/36] ok  A_s1_test acorn ef=[128] rep=3 core=13 27.5s
+[33/36] ok  A_s10_test acorn ef=[64] rep=3 core=13 27.4s
+[34/36] ok  A_s25_test acorn ef=[64] rep=3 core=13 32.5s
+[35/36] ok  A_s50_test acorn ef=[64] rep=3 core=13 32.8s
+[36/36] ok  A_s5_test acorn ef=[64] rep=3 core=13 25.2s
+
+36 jobs ok, 0 failed, 1785 s
